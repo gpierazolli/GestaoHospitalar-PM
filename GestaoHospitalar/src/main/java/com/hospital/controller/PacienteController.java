@@ -18,7 +18,7 @@ public class PacienteController {
         return service.listar(); 
     }
     @GetMapping
-    ("/<built-in function id>") 
+    ("/{id}") 
     public Paciente buscar(@PathVariable Long id) { 
         return service.buscar(id); 
     }
@@ -27,12 +27,12 @@ public class PacienteController {
         return service.cadastrar(item); 
     }
     @PutMapping
-    ("/<built-in function id>") 
+    ("/{id}") 
     public Paciente atualizar(@PathVariable Long id, @RequestBody Paciente item) { 
         return service.atualizar(id, item); 
     }
     @DeleteMapping
-    ("/<built-in function id>") 
+    ("/{id}") 
     public void excluir(@PathVariable Long id) { 
         service.excluir(id); 
     }

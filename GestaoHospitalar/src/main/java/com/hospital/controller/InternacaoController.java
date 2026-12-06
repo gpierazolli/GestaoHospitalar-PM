@@ -18,7 +18,7 @@ public class InternacaoController {
         return service.listar(); 
     }
     @GetMapping
-    ("/<built-in function id>") 
+    ("/{id}") 
     public Internacao buscar(@PathVariable Long id) { 
         return service.buscar(id); 
     }
@@ -27,12 +27,12 @@ public class InternacaoController {
         return service.cadastrar(item); 
     }
     @PutMapping
-    ("/<built-in function id>") 
+    ("/{id}") 
     public Internacao atualizar(@PathVariable Long id, @RequestBody Internacao item) { 
         return service.atualizar(id, item); 
     }
     @DeleteMapping
-    ("/<built-in function id>") 
+    ("/{id}") 
     public void excluir(@PathVariable Long id) { 
         service.excluir(id); 
     }

@@ -36,6 +36,7 @@
 
         <div class="box">
             <h2>Médicos cadastrados</h2>
+            <p id="listagem-erro" class="cadastro-erro" role="alert" hidden></p>
             <table id="tabelaMedicos">
                 <thead>
                     <tr>
@@ -46,42 +47,6 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Dr. Carlos Oliveira</td>
-                        <td>12345</td>
-                        <td>Clínica Geral</td>
-                        <td>
-                            <button type="button" class="action-button">Ver perfil</button>
-                            <button type="button" class="action-button">Editar</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Dra. Maria Santos</td>
-                        <td>67890</td>
-                        <td>Cardiologia</td>
-                        <td>
-                            <button type="button" class="action-button">Ver perfil</button>
-                            <button type="button" class="action-button">Editar</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Dr. Pedro Almeida</td>
-                        <td>45678</td>
-                        <td>Ortopedia</td>
-                        <td>
-                            <button type="button" class="action-button">Ver perfil</button>
-                            <button type="button" class="action-button">Editar</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Dra. Ana Souza</td>
-                        <td>98765</td>
-                        <td>Pediatria</td>
-                        <td>
-                            <button type="button" class="action-button">Ver perfil</button>
-                            <button type="button" class="action-button">Editar</button>
-                        </td>
-                    </tr>
                 </tbody>
             </table>
         </div>
@@ -141,19 +106,31 @@
                         </select>
                     </div>
                     <div class="campo">
-                        <label for="especialidade">Especialidade <span aria-hidden="true">*</span></label>
-                        <select id="especialidade" name="especialidade" required >
+                        <label for="tipo">Tipo de profissional <span aria-hidden="true">*</span></label>
+                        <select id="tipo" name="tipo" required>
                             <option value="">Selecione...</option>
-                            <option value="Clínica Geral">Clínica Geral</option>
+                            <option value="clinico">Médico clínico</option>
+                            <option value="especialista">Médico especialista</option>
+                            <option value="cirurgiao">Cirurgião</option>
+                        </select>
+                    </div>
+                    <div class="campo" id="grupo-especialidade" hidden>
+                        <label for="especialidade">Especialidade <span aria-hidden="true">*</span></label>
+                        <select id="especialidade" name="especialidade">
+                            <option value="">Selecione...</option>
                             <option value="Cardiologia">Cardiologia</option>
                             <option value="Ortopedia">Ortopedia</option>
                             <option value="Pediatria">Pediatria</option>
                             <option value="Neurologia">Neurologia</option>
                             <option value="Dermatologia">Dermatologia</option>
                             <option value="Ginecologia">Ginecologia</option>
-                            <option value="Cirurgia Geral">Cirurgia Geral</option>
                             <option value="Outra">Outra</option>
                         </select>
+                    </div>
+                    <div class="campo" id="grupo-areas" hidden>
+                        <label for="areas">Áreas cirúrgicas <span aria-hidden="true">*</span></label>
+                        <input id="areas" name="areas" type="text" list="lista-areas" placeholder="Ex.: Cardiovascular, Torácica (separe por vírgula)" maxlength="200">
+                        <datalist id="lista-areas"></datalist>
                     </div>
                     <div class="campo">
                         <label for="telefone">Telefone</label>

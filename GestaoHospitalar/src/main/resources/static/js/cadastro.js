@@ -200,6 +200,7 @@ function preencherOpcoes(campo, registros, rotulo) {
 
 function especialidadeProfissional(profissional) {
   if (profissional.tipo === "clinico") return "Clínica Geral";
+  if (profissional.areasCirurgicas && profissional.areasCirurgicas.length) return profissional.areasCirurgicas.join(", ");
   return profissional.especialidade || profissional.areaCirurgica || "";
 }
 

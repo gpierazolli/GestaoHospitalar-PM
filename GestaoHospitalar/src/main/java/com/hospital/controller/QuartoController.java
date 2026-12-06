@@ -17,7 +17,7 @@ public class QuartoController {
     public Collection<Quarto> listar() { 
         return service.listar(); 
     }
-    @GetMapping("/<built-in function id>") 
+    @GetMapping("/{id}") 
     public Quarto buscar(@PathVariable Long id) { 
         return service.buscar(id); 
     }
@@ -26,11 +26,11 @@ public class QuartoController {
         return service.cadastrar(item); 
     }
     @PutMapping
-    ("/<built-in function id>") 
+    ("/{id}") 
     public Quarto atualizar(@PathVariable Long id, @RequestBody Quarto item) { 
         return service.atualizar(id, item); 
     }
-    @DeleteMapping("/<built-in function id>") 
+    @DeleteMapping("/{id}") 
     public void excluir(@PathVariable Long id) { 
         service.excluir(id); 
     }

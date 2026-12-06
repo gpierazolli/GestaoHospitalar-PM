@@ -1,13 +1,32 @@
 package com.hospital.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "pacientes")
 public class Paciente {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, length = 120)
     private String nome;
+
+    @Column(length = 14)
     private String cpf;
+
     private LocalDate nascimento;
+
+    @Column(length = 20)
     private String telefone;
+
+    @Column(length = 150)
     private String email;
 
     public Paciente() {}

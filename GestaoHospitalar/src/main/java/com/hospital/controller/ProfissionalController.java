@@ -18,7 +18,7 @@ public class ProfissionalController {
         return service.listar(); 
     }
     @GetMapping
-    ("/<built-in function id>") 
+    ("/{id}") 
     public Profissional buscar(@PathVariable Long id) { 
         return service.buscar(id); 
     }
@@ -27,11 +27,11 @@ public class ProfissionalController {
         return service.cadastrar(item); 
     }
     @PutMapping
-    ("/<built-in function id>") 
+    ("/{id}") 
     public Profissional atualizar(@PathVariable Long id, @RequestBody Profissional item) { 
         return service.atualizar(id, item); 
     }
-    @DeleteMapping("/<built-in function id>") 
+    @DeleteMapping("/{id}") 
     public void excluir(@PathVariable Long id) { 
         service.excluir(id); 
     }

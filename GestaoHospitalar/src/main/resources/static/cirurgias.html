@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cirurgias - Gestão Hospitalar</title>
+
+    <link rel="stylesheet" href="css/comum.css">
+    <link rel="stylesheet" href="css/cadastro.css">
+    <link rel="stylesheet" href="css/consultas.css">
+</head>
+
+<body>
+
+    <div id="sidebar"></div>
+
+    <main class="main">
+
+        <div class="page-header">
+            <div>
+                <h1>Cirurgias</h1>
+                <p>Agendamento de cirurgias por sala, cirurgião e paciente.</p>
+            </div>
+
+            <button class="btn-primary" type="button" onclick="abrirModal()" aria-haspopup="dialog" aria-controls="modal">
+                + Nova cirurgia
+            </button>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Pesquisar por paciente, cirurgião ou sala..." aria-label="Pesquisar cirurgia">
+        </div>
+
+        <div class="box">
+            <h2>Cirurgias agendadas</h2>
+            <p id="listagem-erro" class="cadastro-erro" role="alert" hidden></p>
+
+            <table id="tabelaCirurgias">
+                <thead>
+                    <tr>
+                        <th scope="col">Paciente</th>
+                        <th scope="col">Cirurgião</th>
+                        <th scope="col">Sala</th>
+                        <th scope="col">Data</th>
+                        <th scope="col">Horário</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <dialog id="modal" class="cadastro-modal" aria-labelledby="cadastro-titulo" aria-describedby="cadastro-descricao">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="cadastro-titulo">Nova cirurgia</h2>
+                <button type="button" onclick="fecharModal()" aria-label="Fechar formulário">×</button>
+            </div>
+            <p id="cadastro-descricao" class="cadastro-descricao">Informe paciente, cirurgião, sala e horário da cirurgia.</p>
+            <p class="cadastro-obrigatorios">Campos com * são obrigatórios.</p>
+            <form id="form-cadastro">
+                <div class="form">
+                    <div class="campo">
+                        <label for="paciente">Paciente <span aria-hidden="true">*</span></label>
+                        <select id="paciente" name="paciente" required>
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="cirurgiao">Cirurgião <span aria-hidden="true">*</span></label>
+                        <select id="cirurgiao" name="cirurgiao" required>
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="area">Área cirúrgica <span aria-hidden="true">*</span></label>
+                        <select id="area" name="area" required>
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="procedimento">Procedimento <span aria-hidden="true">*</span></label>
+                        <input id="procedimento" name="procedimento" type="text" required maxlength="120" placeholder="Ex.: Revascularização do miocárdio">
+                    </div>
+                    <div class="campo">
+                        <label for="sala">Sala cirúrgica <span aria-hidden="true">*</span></label>
+                        <input id="sala" name="sala" type="text" required maxlength="80" list="lista-salas" placeholder="Ex.: Sala 1">
+                        <datalist id="lista-salas"></datalist>
+                    </div>
+                    <div class="campo">
+                        <label for="status">Status <span aria-hidden="true">*</span></label>
+                        <select id="status" name="status" required>
+                            <option value="AGENDADO">Agendado</option>
+                            <option value="EM_ANDAMENTO">Em andamento</option>
+                            <option value="CONCLUIDO">Concluído</option>
+                            <option value="CANCELADO">Cancelado</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="data">Data <span aria-hidden="true">*</span></label>
+                        <input id="data" name="data" type="date" required>
+                    </div>
+                    <div class="campo">
+                        <label for="horario">Horário de início <span aria-hidden="true">*</span></label>
+                        <input id="horario" name="horario" type="time" required>
+                    </div>
+                    <div class="campo">
+                        <label for="duracao">Duração (minutos) <span aria-hidden="true">*</span></label>
+                        <input id="duracao" name="duracao" type="number" min="15" max="720" step="5" value="120" required>
+                    </div>
+                </div>
+                <p id="cadastro-erro" class="cadastro-erro" role="alert" hidden></p>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Agendar cirurgia</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+    <div id="cadastro-feedback" class="cadastro-feedback" role="status" hidden></div>
+
+    <dialog id="modal-detalhes" class="cadastro-modal" aria-labelledby="detalhes-titulo">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detalhes-titulo">Detalhes</h2>
+                <button type="button" onclick="fecharDetalhes()" aria-label="Fechar detalhes">×</button>
+            </div>
+            <p class="cadastro-descricao">Confira as informações do registro selecionado.</p>
+            <dl id="detalhes-conteudo" class="detalhes-grid"></dl>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancelar" onclick="fecharDetalhes()">Fechar</button>
+                <button type="button" id="editar-detalhes" class="btn-primary">Editar registro</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="js/index.js"></script>
+    <script src="js/cadastro.js"></script>
+    <script src="js/cirurgias.js"></script>
+
+</body>
+
+</html>
