@@ -56,6 +56,17 @@ public class InternacaoService extends PersistenteCrudService<Internacao> {
         }
         item.setLeito(item.getLeito().strip());
 
+        LocalDate previsao = item.getDataPrevistaAlta();
+        if (item.getStatus() == StatusInternacao.ALTA_PREVISTA && previsao == null) {
+            throw new IllegalArgumentException("Informe a data prevista de alta.");
+        }
+        if (previsao != null && previsao.isBefore(item.getDataEntrada())) {
+            throw new IllegalArgumentException("A data prevista de alta não pode ser anterior à entrada.");
+        }
+        if (item.getObservacoes() != null && item.getObservacoes().length() > 1000) {
+            throw new IllegalArgumentException("As observações devem ter até 1000 caracteres.");
+        }
+
         if (!item.estaAtiva()) {
             validarDataSaida(item.getDataEntrada(), item.getDataSaida());
         } else if (item.getDataSaida() != null) {
@@ -65,6 +76,10 @@ public class InternacaoService extends PersistenteCrudService<Internacao> {
 
     @Override
     protected void preparar (Internacao item) {
+        if (item.getMedicoResponsavel() == null || item.getMedicoResponsavel().getId() == null) {
+            throw new IllegalArgumentException("Informe o médico responsável pela internação.");
+        }
+
         Paciente paciente = pacientes.bloquearPorId(item.getPaciente().getId())
                 .orElseThrow(() -> new IllegalArgumentException("Paciente não encontrado."));
         Quarto quarto = quartos.bloquearPorId(item.getQuarto().getId())
@@ -72,12 +87,9 @@ public class InternacaoService extends PersistenteCrudService<Internacao> {
         item.setPaciente(paciente);
         item.setQuarto(quarto);
 
-        if (item.getMedicoResponsavel() != null) {
-            Long medicoId = item.getMedicoResponsavel().getId();
-            if (medicoId == null) throw new IllegalArgumentException("Médico responsável inválido.");
-            item.setMedicoResponsavel(profissionais.findById(medicoId)
-                    .orElseThrow(() -> new IllegalArgumentException("Médico responsável não encontrado.")));
-        }
+        Long medicoId = item.getMedicoResponsavel().getId();
+        item.setMedicoResponsavel(profissionais.findById(medicoId)
+                .orElseThrow(() -> new IllegalArgumentException("Médico responsável não encontrado.")));
 
         if (temInternacaoSobreposta(item)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,

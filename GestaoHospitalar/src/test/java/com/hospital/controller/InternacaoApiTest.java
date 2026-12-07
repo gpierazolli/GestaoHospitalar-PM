@@ -1,6 +1,7 @@
 package com.hospital.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -111,6 +112,7 @@ class InternacaoApiTest {
         Long consulta = cadastrar("/consultas", dadosConsulta(paciente, medico, "09:00", "CONCLUIDA"));
         cadastrar("/consultas", dadosConsulta(paciente, medico, "10:00", "AGENDADA"));
         cadastrar("/consultas", dadosConsulta(outroPaciente, medico, "11:00", "CONCLUIDA"));
+        mvc.perform(delete("/consultas/{id}", consulta)).andExpect(status().isConflict());
 
         ObjectNode dados = (ObjectNode) json.readTree(dadosInternacao(paciente, medico, quarto, "A"));
         dados.put("dataPrevistaAlta", "2025-01-13");
@@ -134,6 +136,34 @@ class InternacaoApiTest {
                 .andExpect(jsonPath("$.internacoes[0].status").value("ENCERRADA"))
                 .andExpect(jsonPath("$.internacoes[0].observacoes").value("Acompanhamento na enfermaria."));
         mvc.perform(get("/pacientes/{id}/historico", Long.MAX_VALUE)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void exigeMedicoResponsavelEValidaDataPrevistaDeAlta () throws Exception {
+        Long paciente = cadastrar("/pacientes", """
+                {"nome":"Paciente para validação"}
+                """);
+        Long medico = cadastrar("/profissionais", """
+                {"tipo":"clinico","nome":"Médico para validação","registroProfissional":"415","uf":"MG"}
+                """);
+        Long quarto = cadastrar("/quartos", """
+                {"numero":"415","andar":4,"tipo":"ENFERMARIA","capacidade":1}
+                """);
+        ObjectNode dados = (ObjectNode) json.readTree(dadosInternacao(paciente, medico, quarto, "A"));
+        var responsavel = dados.remove("medicoResponsavel");
+        mvc.perform(post("/internacoes").contentType(MediaType.APPLICATION_JSON).content(dados.toString()))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Informe o médico responsável pela internação."));
+
+        dados.set("medicoResponsavel", responsavel);
+        dados.put("status", "ALTA_PREVISTA");
+        mvc.perform(post("/internacoes").contentType(MediaType.APPLICATION_JSON).content(dados.toString()))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value("Informe a data prevista de alta."));
+
+        dados.put("dataPrevistaAlta", "2025-01-09");
+        mvc.perform(post("/internacoes").contentType(MediaType.APPLICATION_JSON).content(dados.toString()))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("A data prevista de alta não pode ser anterior à entrada."));
     }
 
     @Test

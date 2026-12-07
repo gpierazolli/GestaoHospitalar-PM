@@ -1,5 +1,6 @@
 package com.hospital.service;
 
+import com.hospital.enums.StatusConsulta;
 import com.hospital.exception.ProfissionalIncompativelException;
 import com.hospital.model.Consulta;
 import com.hospital.model.Paciente;
@@ -52,7 +53,9 @@ public class ConsultaService {
 
     @Transactional
     public void excluir (Long id) {
-        buscar(id);
+        if (buscar(id).getStatus() == StatusConsulta.CONCLUIDA) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Uma consulta concluída faz parte do histórico.");
+        }
         agenda.excluirConsulta(id);
     }
 
@@ -64,6 +67,9 @@ public class ConsultaService {
         }
         if (item.getDuracaoMinutos() <= 0 || !item.getHorarioFim().isAfter(item.getHorarioInicio())) {
             throw new IllegalArgumentException("Duração inválida: o atendimento deve terminar no mesmo dia.");
+        }
+        if (item.getObservacoes() != null && item.getObservacoes().length() > 1000) {
+            throw new IllegalArgumentException("As observações devem ter até 1000 caracteres.");
         }
         item.validarDadosEspecificos();
 
