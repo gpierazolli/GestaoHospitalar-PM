@@ -22,6 +22,7 @@ body {
     padding: 25px 15px;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
 }
 
 .sidebar-title {
@@ -54,23 +55,34 @@ body {
     align-items: center;
     gap: 12px;
     text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
-.menu-item span {
+.menu-item svg {
     width: 20px;
-    text-align: center;
-    font-size: 17px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .menu-item:hover {
     background-color: #e8f5e9;
-    color: #4caf50;
+    color: #256029;
 }
 
 .menu-item.active {
     background-color: #e8f5e9;
-    color: #388e3c;
+    color: #256029;
     font-weight: bold;
+}
+
+.menu-item:focus-visible {
+    outline: 2px solid #388e3c;
+    outline-offset: -2px;
 }
 
 .sidebar-bottom {
@@ -329,6 +341,7 @@ table td {
         gap: 5px;
         padding: 12px 0;
         font-size: 10px;
+        text-align: center;
     }
 
     .main {

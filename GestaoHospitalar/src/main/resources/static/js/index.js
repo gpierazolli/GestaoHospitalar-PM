@@ -89,7 +89,7 @@ function destacarPagina() {
 
     const paginaAtual = window.location.pathname.split("/").pop();
 
-    const links = document.querySelectorAll(".menu-item");
+    const links = document.querySelectorAll(".menu-item[href]");
 
     links.forEach(link => {
 
@@ -98,6 +98,7 @@ function destacarPagina() {
         if (paginaLink === paginaAtual) {
 
             link.classList.add("active");
+            link.setAttribute("aria-current", "page");
 
         }
 
