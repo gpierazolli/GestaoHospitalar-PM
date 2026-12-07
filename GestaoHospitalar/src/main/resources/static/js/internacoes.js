@@ -106,7 +106,6 @@ function preencherDataEntrada() {
 
 function leitoEstaOcupado(quarto, leito) {
     for (const linha of tabelaInternacao.rows) {
-        // A própria internação pode manter o quarto e o leito durante a edição.
         if (linha === registroEmEdicao) continue;
         const dados = linha.registro;
         if (dados.quarto.toLowerCase() === quarto.toLowerCase() && dados.leito.toLowerCase() === leito.toLowerCase()) {

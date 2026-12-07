@@ -9,30 +9,30 @@ import java.util.Collection;
 @RequestMapping("/profissionais")
 public class ProfissionalController {
     private final ProfissionalService service;
-    public ProfissionalController(ProfissionalService service) { 
+    public ProfissionalController (ProfissionalService service) {
         this.service = service; 
     }
 
     @GetMapping 
-    public Collection<Profissional> listar() { 
+    public Collection<Profissional> listar () {
         return service.listar(); 
     }
     @GetMapping
     ("/{id}") 
-    public Profissional buscar(@PathVariable Long id) { 
+    public Profissional buscar (@PathVariable Long id) {
         return service.buscar(id); 
     }
     @PostMapping 
-    public Profissional cadastrar(@RequestBody Profissional item) { 
+    public Profissional cadastrar (@RequestBody Profissional item) {
         return service.cadastrar(item); 
     }
     @PutMapping
     ("/{id}") 
-    public Profissional atualizar(@PathVariable Long id, @RequestBody Profissional item) { 
+    public Profissional atualizar (@PathVariable Long id, @RequestBody Profissional item) {
         return service.atualizar(id, item); 
     }
     @DeleteMapping("/{id}") 
-    public void excluir(@PathVariable Long id) { 
+    public void excluir (@PathVariable Long id) {
         service.excluir(id); 
     }
 }

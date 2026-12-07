@@ -24,10 +24,9 @@ import org.junit.jupiter.api.Test;
 @DisplayName("Agendamento de cirurgias")
 class CirurgiaAgendamentoTest extends AgendaTestBase {
 
-    // ---------- sucesso ----------
     @Test
     @DisplayName("reserva cirurgia registrando paciente, cirurgião, sala, data, início e término")
-    void reservaCirurgiaComSucesso() {
+    void reservaCirurgiaComSucesso () {
         Paciente ana = novoPaciente("Ana");
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
 
@@ -48,7 +47,7 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("salas diferentes podem operar no mesmo horário")
-    void salasDiferentesNaoConflitam() {
+    void salasDiferentesNaoConflitam () {
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
         Cirurgiao paulo = novoCirurgiao("Dr. Paulo", "Ortopédica");
         cirurgiaService.cadastrar(cirurgia(novoPaciente("Ana"), helena, "Sala 1", "Cardiovascular", "08:00", 120));
@@ -59,7 +58,7 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("a mesma sala pode ser reservada logo depois do término da cirurgia anterior")
-    void salaLivreAposTermino() {
+    void salaLivreAposTermino () {
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
         Cirurgiao paulo = novoCirurgiao("Dr. Paulo", "Cardiovascular");
         cirurgiaService.cadastrar(cirurgia(novoPaciente("Ana"), helena, "Sala 1", "Cardiovascular", "08:00", 120));
@@ -68,10 +67,9 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
                 cirurgia(novoPaciente("Bia"), paulo, "sala 1", "Cardiovascular", "10:00", 60)));
     }
 
-    // ---------- conflitos ----------
     @Test
     @DisplayName("rejeita sobreposição de horário na mesma sala cirúrgica")
-    void conflitoDeHorarioNaSala() {
+    void conflitoDeHorarioNaSala () {
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
         Cirurgiao paulo = novoCirurgiao("Dr. Paulo", "Cardiovascular");
         cirurgiaService.cadastrar(cirurgia(novoPaciente("Ana"), helena, "Sala 1", "Cardiovascular", "08:00", 120));
@@ -86,7 +84,7 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("rejeita cirurgião com outra cirurgia no período")
-    void conflitoDeHorarioDoProfissional() {
+    void conflitoDeHorarioDoProfissional () {
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
         cirurgiaService.cadastrar(cirurgia(novoPaciente("Ana"), helena, "Sala 1", "Cardiovascular", "08:00", 120));
 
@@ -98,7 +96,7 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("rejeita paciente com outra cirurgia no período")
-    void conflitoDeHorarioDoPaciente() {
+    void conflitoDeHorarioDoPaciente () {
         Paciente ana = novoPaciente("Ana");
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
         Cirurgiao paulo = novoCirurgiao("Dr. Paulo", "Cardiovascular");
@@ -112,7 +110,7 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("consulta ou emergência do cirurgião no período também bloqueia a cirurgia")
-    void atendimentoDoCirurgiaoBloqueiaCirurgia() {
+    void atendimentoDoCirurgiaoBloqueiaCirurgia () {
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
         consultaService.cadastrar(emergencia(novoPaciente("Lucas"), helena, Prioridade.CRITICA, "09:00"));
 
@@ -124,7 +122,7 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("consulta do paciente no período bloqueia a cirurgia dele")
-    void consultaDoPacienteBloqueiaCirurgia() {
+    void consultaDoPacienteBloqueiaCirurgia () {
         Paciente ana = novoPaciente("Ana");
         consultaService.cadastrar(rotina(ana, novoClinico("Dr. Carlos"), "09:00"));
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
@@ -137,7 +135,7 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("cirurgia do profissional bloqueia nova emergência dele durante a operação")
-    void cirurgiaBloqueiaEmergenciaDoCirurgiao() {
+    void cirurgiaBloqueiaEmergenciaDoCirurgiao () {
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
         cirurgiaService.cadastrar(cirurgia(novoPaciente("Ana"), helena, "Sala 1", "Cardiovascular", "08:00", 120));
 
@@ -147,7 +145,7 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("cirurgia cancelada libera sala, cirurgião e paciente")
-    void cirurgiaCanceladaLiberaAgenda() {
+    void cirurgiaCanceladaLiberaAgenda () {
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
         ProcedimentoCirurgico primeira = cirurgiaService.cadastrar(
                 cirurgia(novoPaciente("Ana"), helena, "Sala 1", "Cardiovascular", "08:00", 120));
@@ -157,10 +155,9 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
                 cirurgia(novoPaciente("Bia"), helena, "Sala 1", "Cardiovascular", "08:00", 120)));
     }
 
-    // ---------- habilitação ----------
     @Test
     @DisplayName("rejeita cirurgião sem habilitação na área cirúrgica")
-    void cirurgiaoSemHabilitacao() {
+    void cirurgiaoSemHabilitacao () {
         Cirurgiao paulo = novoCirurgiao("Dr. Paulo", "Ortopédica");
 
         ProfissionalIncompativelException erro = assertThrows(ProfissionalIncompativelException.class,
@@ -172,7 +169,7 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("aceita área cirúrgica escrita sem acento ou com outra caixa")
-    void habilitacaoIgnoraAcentoECaixa() {
+    void habilitacaoIgnoraAcentoECaixa () {
         Cirurgiao paulo = novoCirurgiao("Dr. Paulo", "Ortopédica");
 
         assertDoesNotThrow(() -> cirurgiaService.cadastrar(
@@ -181,10 +178,9 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("rejeita profissional que não é cirurgião")
-    void profissionalQueNaoECirurgiao() {
+    void profissionalQueNaoECirurgiao () {
         MedicoClinico carlos = novoClinico("Dr. Carlos");
         ProcedimentoCirurgico cirurgia = cirurgia(novoPaciente("Ana"), null, "Sala 1", "Cardiovascular", "08:00", 120);
-        // monta a referência com o id de um clínico, como faria um JSON mal formado
         Cirurgiao referencia = new Cirurgiao();
         referencia.setId(carlos.getId());
         cirurgia.setCirurgiao(referencia);
@@ -192,10 +188,9 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
         assertThrows(ProfissionalIncompativelException.class, () -> cirurgiaService.cadastrar(cirurgia));
     }
 
-    // ---------- edição e dados inválidos ----------
     @Test
     @DisplayName("editar a cirurgia não conflita com ela mesma e preserva os dados reais da execução")
-    void atualizarPreservaDadosReais() {
+    void atualizarPreservaDadosReais () {
         Paciente ana = novoPaciente("Ana");
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
         ProcedimentoCirurgico salva = cirurgiaService.cadastrar(cirurgia(ana, helena, "Sala 1", "Cardiovascular", "08:00", 120));
@@ -212,7 +207,7 @@ class CirurgiaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("rejeita cirurgia sem sala, sem área ou com duração inválida")
-    void rejeitaDadosInvalidos() {
+    void rejeitaDadosInvalidos () {
         Paciente ana = novoPaciente("Ana");
         Cirurgiao helena = novoCirurgiao("Dra. Helena", "Cardiovascular");
 

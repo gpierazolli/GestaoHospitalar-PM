@@ -12,36 +12,40 @@ public class ConsultaEspecializada extends Consulta {
     @Column(length = 80)
     private String especialidade;
 
-    public String getEspecialidade() { return especialidade; }
-    public void setEspecialidade(String especialidade) { this.especialidade = especialidade; }
+    public String getEspecialidade () {
+        return especialidade;
+    }
+    public void setEspecialidade (String especialidade) {
+        this.especialidade = especialidade;
+    }
 
     @Override
-    public void validarDadosEspecificos() {
+    public void validarDadosEspecificos () {
         if (Textos.vazio(especialidade)) {
             throw new IllegalArgumentException("Informe a especialidade da consulta.");
         }
     }
 
     @Override
-    public boolean profissionalCompativel() {
+    public boolean profissionalCompativel () {
         return profissional instanceof MedicoEspecialista
                 && especialidade != null
                 && profissional.atende(especialidade);
     }
 
     @Override
-    public String mensagemIncompatibilidade() {
+    public String mensagemIncompatibilidade () {
         String nome = profissional == null ? "O profissional" : profissional.getNome();
         return nome + " não atende a especialidade solicitada (" + especialidade + ").";
     }
 
     @Override
-    public boolean validarAtendimento() {
+    public boolean validarAtendimento () {
         return paciente != null && profissionalCompativel();
     }
 
     @Override
-    public TipoAtendimento getTipoAtendimento() {
+    public TipoAtendimento getTipoAtendimento () {
         return TipoAtendimento.ESPECIALIZADA;
     }
 }

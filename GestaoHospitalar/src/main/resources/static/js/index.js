@@ -60,7 +60,6 @@ function dataHoje() {
     return [hoje.getFullYear(), String(hoje.getMonth() + 1).padStart(2, "0"), String(hoje.getDate()).padStart(2, "0")].join("-");
 }
 
-// Usa textContent para mostrar o texto digitado sem interpretá-lo como HTML.
 function adicionarCelula(linha, texto) {
     const celula = linha.insertCell();
     celula.textContent = texto;
@@ -93,7 +92,6 @@ function adicionarBotao(celula, texto, classe) {
     return botao;
 }
 
-// Converte a data da tabela (dd/mm/aaaa) para o campo de formulário (aaaa-mm-dd).
 function dataParaFormulario(data) {
     return data.split("/").reverse().join("-");
 }

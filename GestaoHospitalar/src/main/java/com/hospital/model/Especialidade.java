@@ -17,14 +17,23 @@ public class Especialidade {
     @Column(nullable = false, unique = true, length = 80)
     private String nome;
 
-    public Especialidade() {}
+    public Especialidade () {
+    }
 
-    public Especialidade(String nome) {
+    public Especialidade (String nome) {
         this.nome = nome;
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public String getNome() { return nome; }
-    public void setNome(String nome) { this.nome = nome; }
+    public Long getId () {
+        return id;
+    }
+    public void setId (Long id) {
+        this.id = id;
+    }
+    public String getNome () {
+        return nome;
+    }
+    public void setNome (String nome) {
+        this.nome = nome;
+    }
 }

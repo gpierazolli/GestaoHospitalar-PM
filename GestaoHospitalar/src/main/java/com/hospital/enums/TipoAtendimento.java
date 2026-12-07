@@ -8,15 +8,15 @@ public enum TipoAtendimento {
 
     private final String rotulo;
 
-    TipoAtendimento(String rotulo) {
+    TipoAtendimento (String rotulo) {
         this.rotulo = rotulo;
     }
 
-    public String getRotulo() {
+    public String getRotulo () {
         return rotulo;
     }
 
-    public static TipoAtendimento de(String texto) {
+    public static TipoAtendimento de (String texto) {
         if (texto == null || texto.isBlank()) {
             throw new IllegalArgumentException("Tipo de atendimento não informado.");
         }

@@ -48,7 +48,7 @@ class CriteriosAtendimentoTest {
     private AtendimentoEmergencia outraCritica;
 
     @BeforeEach
-    void montar() {
+    void montar () {
         ana = paciente(1L, "Ana");
         bia = paciente(2L, "Bia");
         carlos = clinico(10L, "Dr. Carlos");
@@ -78,7 +78,7 @@ class CriteriosAtendimentoTest {
 
     @Test
     @DisplayName("busca todos os atendimentos de um paciente (consultas, emergências e cirurgias)")
-    void filtraPorPaciente() {
+    void filtraPorPaciente () {
         List<Atendimento> resultado = CriteriosAtendimento.filtrar(atendimentos, CriteriosAtendimento.doPaciente(1L));
 
         assertEquals(List.of(anaComCarlos, anaCancelada, emergenciaCritica, cirurgiaDaAna), resultado);
@@ -86,7 +86,7 @@ class CriteriosAtendimentoTest {
 
     @Test
     @DisplayName("filtra consultas pelo profissional responsável")
-    void filtraPorProfissional() {
+    void filtraPorProfissional () {
         List<Atendimento> resultado = CriteriosAtendimento.filtrar(atendimentos, CriteriosAtendimento.doProfissional(11L));
 
         assertEquals(List.of(biaComClara, emergenciaCritica, emergenciaAlta), resultado);
@@ -94,7 +94,7 @@ class CriteriosAtendimentoTest {
 
     @Test
     @DisplayName("filtra pela situação, unificando os status de consulta e de cirurgia")
-    void filtraPorSituacao() {
+    void filtraPorSituacao () {
         assertEquals(List.of(anaCancelada),
                 CriteriosAtendimento.filtrar(atendimentos, CriteriosAtendimento.comSituacao(SituacaoAtendimento.CANCELADO)));
 
@@ -105,7 +105,7 @@ class CriteriosAtendimentoTest {
 
     @Test
     @DisplayName("combina critérios sem criar um método para cada combinação")
-    void combinaCriterios() {
+    void combinaCriterios () {
         Predicate<Atendimento> criterio = CriteriosAtendimento.deParametros(1L, 10L, "cancelada", null);
 
         assertEquals(List.of(anaCancelada), CriteriosAtendimento.filtrar(atendimentos, criterio));
@@ -113,7 +113,7 @@ class CriteriosAtendimentoTest {
 
     @Test
     @DisplayName("sem parâmetros aceita tudo; filtra por tipo quando informado")
-    void parametrosOpcionais() {
+    void parametrosOpcionais () {
         assertEquals(atendimentos.size(),
                 CriteriosAtendimento.filtrar(atendimentos, CriteriosAtendimento.deParametros(null, null, "", null)).size());
         assertEquals(List.of(cirurgiaDaAna),
@@ -124,14 +124,14 @@ class CriteriosAtendimentoTest {
 
     @Test
     @DisplayName("situação ou tipo desconhecidos geram erro de validação")
-    void parametrosInvalidos() {
+    void parametrosInvalidos () {
         assertThrows(IllegalArgumentException.class, () -> CriteriosAtendimento.deParametros(null, null, "INEXISTENTE", null));
         assertThrows(IllegalArgumentException.class, () -> CriteriosAtendimento.deParametros(null, null, null, "xpto"));
     }
 
     @Test
     @DisplayName("ordena emergências da prioridade mais alta para a mais baixa; empate pelo horário")
-    void ordenaEmergenciasPorPrioridade() {
+    void ordenaEmergenciasPorPrioridade () {
         List<AtendimentoEmergencia> emergencias = List.of(emergenciaBaixa, emergenciaCritica, emergenciaAlta, outraCritica);
 
         List<AtendimentoEmergencia> ordenadas = CriteriosAtendimento.aplicar(
@@ -142,7 +142,7 @@ class CriteriosAtendimentoTest {
 
     @Test
     @DisplayName("ordem crescente de prioridade também está disponível")
-    void ordenaEmergenciasCrescente() {
+    void ordenaEmergenciasCrescente () {
         List<AtendimentoEmergencia> emergencias = List.of(emergenciaCritica, emergenciaBaixa, emergenciaAlta);
 
         List<AtendimentoEmergencia> ordenadas = CriteriosAtendimento.aplicar(
@@ -153,7 +153,7 @@ class CriteriosAtendimentoTest {
 
     @Test
     @DisplayName("novos critérios entram sem mexer nos existentes (Predicate e Comparator customizados)")
-    void aceitaCriteriosNovos() {
+    void aceitaCriteriosNovos () {
         Predicate<Atendimento> aPartirDoMeioDia = a -> !a.getHorarioInicio().isBefore(LocalTime.NOON);
         Comparator<Atendimento> porNomeDoPaciente = Comparator.comparing(a -> a.getPaciente().getNome());
 
@@ -165,36 +165,35 @@ class CriteriosAtendimentoTest {
         assertTrue(resultado.stream().allMatch(a -> !a.getHorarioInicio().isBefore(LocalTime.NOON)));
     }
 
-    // ---------- fábricas de dados ----------
-    private Paciente paciente(Long id, String nome) {
+    private Paciente paciente (Long id, String nome) {
         Paciente p = new Paciente();
         p.setId(id);
         p.setNome(nome);
         return p;
     }
 
-    private MedicoClinico clinico(Long id, String nome) {
+    private MedicoClinico clinico (Long id, String nome) {
         MedicoClinico m = new MedicoClinico();
         m.setId(id);
         m.setNome(nome);
         return m;
     }
 
-    private ConsultaRotina rotina(Long id, Paciente paciente, Profissional profissional, String hora, StatusConsulta status) {
+    private ConsultaRotina rotina (Long id, Paciente paciente, Profissional profissional, String hora, StatusConsulta status) {
         ConsultaRotina c = new ConsultaRotina();
         preencher(c, id, paciente, profissional, hora);
         c.setStatus(status);
         return c;
     }
 
-    private AtendimentoEmergencia emergencia(Long id, Paciente paciente, Profissional profissional, Prioridade prioridade, String hora) {
+    private AtendimentoEmergencia emergencia (Long id, Paciente paciente, Profissional profissional, Prioridade prioridade, String hora) {
         AtendimentoEmergencia e = new AtendimentoEmergencia();
         preencher(e, id, paciente, profissional, hora);
         e.setPrioridade(prioridade);
         return e;
     }
 
-    private void preencher(Consulta c, Long id, Paciente paciente, Profissional profissional, String hora) {
+    private void preencher (Consulta c, Long id, Paciente paciente, Profissional profissional, String hora) {
         c.setId(id);
         c.setPaciente(paciente);
         c.setProfissional(profissional);

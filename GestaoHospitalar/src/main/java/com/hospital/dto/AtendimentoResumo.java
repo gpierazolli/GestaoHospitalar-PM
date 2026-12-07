@@ -6,7 +6,6 @@ import com.hospital.model.ProcedimentoCirurgico;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-/** Visão única de consulta, emergência ou cirurgia para listagens e filtros. */
 public record AtendimentoResumo(
         Long id,
         String categoria,
@@ -22,7 +21,7 @@ public record AtendimentoResumo(
         String prioridade,
         String sala) {
 
-    public static AtendimentoResumo de(Atendimento a) {
+    public static AtendimentoResumo de (Atendimento a) {
         boolean cirurgia = a instanceof ProcedimentoCirurgico;
         String prioridade = a instanceof AtendimentoEmergencia && ((AtendimentoEmergencia) a).getPrioridade() != null
                 ? ((AtendimentoEmergencia) a).getPrioridade().name() : null;

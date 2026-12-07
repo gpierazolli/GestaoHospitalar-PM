@@ -14,7 +14,7 @@ class ProfissionalTest {
 
     @Test
     @DisplayName("médico clínico atende apenas Clínica Geral")
-    void clinicoAtendeClinicaGeral() {
+    void clinicoAtendeClinicaGeral () {
         MedicoClinico clinico = new MedicoClinico();
 
         assertTrue(clinico.atende("Clínica Geral"));
@@ -24,7 +24,7 @@ class ProfissionalTest {
 
     @Test
     @DisplayName("especialista atende apenas a própria especialidade")
-    void especialistaAtendeSuaEspecialidade() {
+    void especialistaAtendeSuaEspecialidade () {
         MedicoEspecialista especialista = new MedicoEspecialista();
         especialista.setEspecialidade("Cardiologia");
 
@@ -35,7 +35,7 @@ class ProfissionalTest {
 
     @Test
     @DisplayName("cirurgião guarda várias áreas e continua aceitando o campo antigo areaCirurgica")
-    void cirurgiaoComVariasAreas() {
+    void cirurgiaoComVariasAreas () {
         Cirurgiao cirurgiao = new Cirurgiao();
         cirurgiao.setAreasCirurgicas(List.of("Cardiovascular", "Torácica", "cardiovascular", " "));
         cirurgiao.setAreaCirurgica("Plástica");
@@ -50,7 +50,7 @@ class ProfissionalTest {
 
     @Test
     @DisplayName("cirurgião sem áreas não está habilitado em nada")
-    void cirurgiaoSemAreas() {
+    void cirurgiaoSemAreas () {
         Cirurgiao cirurgiao = new Cirurgiao();
 
         assertNull(cirurgiao.getAreaCirurgica());
@@ -59,7 +59,7 @@ class ProfissionalTest {
 
     @Test
     @DisplayName("registrarProcedimento vincula o procedimento ao cirurgião")
-    void registrarProcedimento() {
+    void registrarProcedimento () {
         Cirurgiao cirurgiao = new Cirurgiao();
         ProcedimentoCirurgico procedimento = new ProcedimentoCirurgico();
 

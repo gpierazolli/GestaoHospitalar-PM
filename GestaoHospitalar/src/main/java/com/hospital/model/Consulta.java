@@ -64,94 +64,93 @@ public abstract class Consulta implements Atendimento {
     @Column(nullable = false, length = 20)
     protected StatusConsulta status = StatusConsulta.AGENDADA;
 
-    public Consulta(){}
+    public Consulta () {
+    }
 
-    public abstract boolean validarAtendimento();
+    public abstract boolean validarAtendimento ();
 
-    /** O profissional informado serve para este tipo de atendimento? (polimorfismo por subclasse) */
-    public boolean profissionalCompativel() {
+    public boolean profissionalCompativel () {
         return profissional != null;
     }
 
-    public String mensagemIncompatibilidade() {
+    public String mensagemIncompatibilidade () {
         return "Profissional incompatível com o atendimento solicitado.";
     }
 
-    /** Valida dados obrigatórios específicos do tipo; lança IllegalArgumentException se faltar algo. */
-    public void validarDadosEspecificos() {
+    public void validarDadosEspecificos () {
     }
 
     @Override
-    public LocalTime getHorarioInicio() {
+    public LocalTime getHorarioInicio () {
         return horario;
     }
 
     @Override
-    public LocalTime getHorarioFim() {
+    public LocalTime getHorarioFim () {
         return horario == null ? null : horario.plusMinutes(duracaoMinutos);
     }
 
     @Override
-    public SituacaoAtendimento getSituacao() {
+    public SituacaoAtendimento getSituacao () {
         return status == null ? null : status.toSituacao();
     }
 
     @Override
-    public Long getId(){ 
+    public Long getId () {
         return id; 
     }
-    public void setId(Long id){ 
+    public void setId (Long id) {
         this.id = id;
     }
     @Override
-    public LocalDate getData(){ 
+    public LocalDate getData () {
         return data; 
     }
-    public void setData(LocalDate data){ 
+    public void setData (LocalDate data) {
         this.data = data;
     }
-    public LocalTime getHorario(){ 
+    public LocalTime getHorario () {
         return horario; 
     }
-    public void setHorario(LocalTime horario){ 
+    public void setHorario (LocalTime horario) {
         this.horario = horario; 
     }
-    public int getDuracaoMinutos() {
+    public int getDuracaoMinutos () {
         return duracaoMinutos;
     }
-    public void setDuracaoMinutos(int duracaoMinutos) {
+    public void setDuracaoMinutos (int duracaoMinutos) {
         this.duracaoMinutos = duracaoMinutos;
     }
     @Override
-    public Paciente getPaciente(){ 
+    public Paciente getPaciente () {
         return paciente; 
     }
-    public void setPaciente(Paciente paciente){ 
+    public void setPaciente (Paciente paciente) {
         this.paciente = paciente;
     }
     @Override
-    public Profissional getProfissional(){ 
+    public Profissional getProfissional () {
         return profissional; 
     }
-    public void setProfissional(Profissional profissional){ 
+    public void setProfissional (Profissional profissional) {
         this.profissional = profissional;
     }
-    public String getMotivo(){ 
+    public String getMotivo () {
         return motivo; 
     }
-    public void setMotivo(String motivo){ 
+    public void setMotivo (String motivo) {
         this.motivo = motivo;
     }
-    public String getObservacoes(){ 
+    public String getObservacoes () {
         return observacoes; 
     }
-    public void setObservacoes(String observacoes){ 
+    public void setObservacoes (String observacoes) {
         this.observacoes = observacoes;
     }
-    public StatusConsulta getStatus(){ 
+    public StatusConsulta getStatus () {
         return status; 
     }
-    public void setStatus(StatusConsulta status){ 
+    public void setStatus (StatusConsulta status) {
         this.status = status;
     }
 }

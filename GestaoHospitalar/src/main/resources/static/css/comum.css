@@ -1,5 +1,3 @@
-/* Estilos usados em todas as páginas. */
-
 * {
     margin: 0;
     padding: 0;
@@ -234,7 +232,6 @@ table {
     border-collapse: collapse;
 }
 
-/* As listas mantêm as colunas legíveis e rolam em telas estreitas. */
 .main > .box table {
     min-width: 660px;
 }
@@ -270,7 +267,6 @@ table td {
     background-color: #c8e6c9;
 }
 
-/* Ajustes para telas menores. */
 
 @media (max-width: 1000px) {
     .cards {
@@ -318,12 +314,10 @@ table td {
     }
 }
 
-/* Os botões da mesma linha não ficam colados. */
 td button + button {
     margin-left: 8px;
 }
 
-/* Pesquisa e ações seguem o mesmo padrão em todas as listas. */
 .search-box {
     margin-bottom: 25px;
 }

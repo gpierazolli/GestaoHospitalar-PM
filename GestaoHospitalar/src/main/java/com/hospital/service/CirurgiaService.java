@@ -14,42 +14,39 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-/** Agendamento de cirurgias: sala, cirurgião, paciente, data, horário e duração. */
 @Service
 public class CirurgiaService {
     private final AgendaRepositorio agenda;
     private final DisponibilidadeService disponibilidade;
 
-    public CirurgiaService(AgendaRepositorio agenda, DisponibilidadeService disponibilidade) {
+    public CirurgiaService (AgendaRepositorio agenda, DisponibilidadeService disponibilidade) {
         this.agenda = agenda;
         this.disponibilidade = disponibilidade;
     }
 
     @Transactional(readOnly = true)
-    public List<ProcedimentoCirurgico> listar() {
+    public List<ProcedimentoCirurgico> listar () {
         return agenda.listarCirurgias();
     }
 
     @Transactional(readOnly = true)
-    public ProcedimentoCirurgico buscar(Long id) {
+    public ProcedimentoCirurgico buscar (Long id) {
         return agenda.buscarCirurgia(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Registro não encontrado: " + id));
     }
 
     @Transactional
-    public ProcedimentoCirurgico cadastrar(ProcedimentoCirurgico item) {
-        // o id vem sempre do banco: ignora o que o cliente enviou (senão a checagem de conflito poderia pular outro registro)
+    public ProcedimentoCirurgico cadastrar (ProcedimentoCirurgico item) {
         if (item != null) item.setId(null);
         validar(item);
         return agenda.salvar(item);
     }
 
     @Transactional
-    public ProcedimentoCirurgico atualizar(Long id, ProcedimentoCirurgico item) {
+    public ProcedimentoCirurgico atualizar (Long id, ProcedimentoCirurgico item) {
         ProcedimentoCirurgico existente = buscar(id);
         if (item != null) item.setId(id);
         validar(item);
-        // dados reais da execução não vêm do formulário de agendamento: preserva os já registrados
         if (item.getDataReal() == null) item.setDataReal(existente.getDataReal());
         if (item.getHorarioReal() == null) item.setHorarioReal(existente.getHorarioReal());
         if (item.getObservacoesPosOperatorias() == null) {
@@ -59,16 +56,12 @@ public class CirurgiaService {
     }
 
     @Transactional
-    public void excluir(Long id) {
+    public void excluir (Long id) {
         buscar(id);
         agenda.excluirCirurgia(id);
     }
 
-    /**
-     * Ordem das regras: dados obrigatórios (400) -> habilitação do cirurgião (422)
-     * -> disponibilidade de sala, cirurgião e paciente (409).
-     */
-    void validar(ProcedimentoCirurgico item) {
+    void validar (ProcedimentoCirurgico item) {
         if (item == null) throw new IllegalArgumentException("Corpo da requisição obrigatório.");
         if (item.getPaciente() == null || item.getCirurgiao() == null || item.getSalaCirurgica() == null
                 || item.getDataPrevista() == null || item.getHorarioPrevisto() == null) {

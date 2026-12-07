@@ -1,5 +1,3 @@
-/* Estilos de cadastro. */
-
 .modal-content {
     background-color: white;
     width: 500px;
@@ -141,7 +139,6 @@
     box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
 }
 
-/* Ajustes para telas menores. */
 
 @media (max-width: 600px) {
     .cadastro-modal .form {
@@ -158,7 +155,6 @@
     }
 }
 
-/* Informações do registro selecionado. */
 .detalhes-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

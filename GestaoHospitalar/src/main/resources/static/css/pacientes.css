@@ -1,4 +1,3 @@
-/* CPF, nascimento e telefone permanecem inteiros na tabela. */
 #tabelaPacientes td:nth-child(2),
 #tabelaPacientes td:nth-child(3),
 #tabelaPacientes td:nth-child(4) {

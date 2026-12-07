@@ -32,7 +32,6 @@ public class ProcedimentoCirurgico implements Atendimento {
     @Column(name = "tipo_cirurgia", length = 120)
     private String tipoCirurgia;
 
-    /** Área cirúrgica exigida pelo procedimento; o cirurgião precisa estar habilitado nela. */
     @Column(name = "area_cirurgica", length = 80)
     private String areaCirurgica;
 
@@ -73,7 +72,7 @@ public class ProcedimentoCirurgico implements Atendimento {
     @Column(nullable = false, length = 20)
     private StatusCirurgia status = StatusCirurgia.AGENDADO;
 
-    public boolean iniciar() {
+    public boolean iniciar () {
         if (status != StatusCirurgia.AGENDADO) return false;
         status = StatusCirurgia.EM_ANDAMENTO;
         dataReal = LocalDate.now();
@@ -81,13 +80,13 @@ public class ProcedimentoCirurgico implements Atendimento {
         return true;
     }
 
-    public boolean cancelar() {
+    public boolean cancelar () {
         if (status == StatusCirurgia.CONCLUIDO || status == StatusCirurgia.CANCELADO) return false;
         status = StatusCirurgia.CANCELADO;
         return true;
     }
 
-    public boolean concluir() {
+    public boolean concluir () {
         if (status != StatusCirurgia.EM_ANDAMENTO) {
             return false;
         }
@@ -95,128 +94,127 @@ public class ProcedimentoCirurgico implements Atendimento {
         return true;
     }
 
-    // ---- contrato Atendimento ----
     @Override
     @JsonIgnore
-    public Profissional getProfissional() {
+    public Profissional getProfissional () {
         return cirurgiao;
     }
 
     @Override
-    public LocalDate getData() {
+    public LocalDate getData () {
         return dataPrevista;
     }
 
     @Override
-    public LocalTime getHorarioInicio() {
+    public LocalTime getHorarioInicio () {
         return horarioPrevisto;
     }
 
     @Override
-    public LocalTime getHorarioFim() {
+    public LocalTime getHorarioFim () {
         return horarioPrevisto == null ? null : horarioPrevisto.plusMinutes(duracaoMinutos);
     }
 
     @Override
-    public SituacaoAtendimento getSituacao() {
+    public SituacaoAtendimento getSituacao () {
         return status == null ? null : status.toSituacao();
     }
 
     @Override
-    public TipoAtendimento getTipoAtendimento() {
+    public TipoAtendimento getTipoAtendimento () {
         return TipoAtendimento.CIRURGIA;
     }
 
     @Override
-    public Long getId(){ 
+    public Long getId () {
         return id; 
     }
-    public void setId(Long id){ 
+    public void setId (Long id) {
         this.id = id; 
     }
-    public String getDescricao(){ 
+    public String getDescricao () {
         return descricao; 
     }
-    public void setDescricao(String descricao){ 
+    public void setDescricao (String descricao) {
         this.descricao = descricao; 
     }
-    public String getTipoCirurgia(){ 
+    public String getTipoCirurgia () {
         return tipoCirurgia; 
     }
-    public void setTipoCirurgia(String tipoCirurgia){ 
+    public void setTipoCirurgia (String tipoCirurgia) {
         this.tipoCirurgia = tipoCirurgia; 
     }
-    public String getAreaCirurgica(){ 
+    public String getAreaCirurgica () {
         return areaCirurgica; 
     }
-    public void setAreaCirurgica(String areaCirurgica){ 
+    public void setAreaCirurgica (String areaCirurgica) {
         this.areaCirurgica = areaCirurgica; 
     }
-    public String getObservacoesPreOperatorias(){ 
+    public String getObservacoesPreOperatorias () {
         return observacoesPreOperatorias; 
     }
-    public void setObservacoesPreOperatorias(String observacoesPreOperatorias){ 
+    public void setObservacoesPreOperatorias (String observacoesPreOperatorias) {
         this.observacoesPreOperatorias = observacoesPreOperatorias; 
     }
-    public String getObservacoesPosOperatorias(){ 
+    public String getObservacoesPosOperatorias () {
         return observacoesPosOperatorias; 
     }
-    public void setObservacoesPosOperatorias(String observacoesPosOperatorias){ 
+    public void setObservacoesPosOperatorias (String observacoesPosOperatorias) {
         this.observacoesPosOperatorias = observacoesPosOperatorias; 
     }
     @Override
-    public Paciente getPaciente(){ 
+    public Paciente getPaciente () {
         return paciente; 
     }
-    public void setPaciente(Paciente paciente){ 
+    public void setPaciente (Paciente paciente) {
         this.paciente = paciente; 
     }
-    public Cirurgiao getCirurgiao(){ 
+    public Cirurgiao getCirurgiao () {
         return cirurgiao; 
     }
-    public void setCirurgiao(Cirurgiao cirurgiao){ 
+    public void setCirurgiao (Cirurgiao cirurgiao) {
         this.cirurgiao = cirurgiao; 
     }
-    public SalaCirurgica getSalaCirurgica() {
+    public SalaCirurgica getSalaCirurgica () {
         return salaCirurgica;
     }
-    public void setSalaCirurgica(SalaCirurgica salaCirurgica) {
+    public void setSalaCirurgica (SalaCirurgica salaCirurgica) {
         this.salaCirurgica = salaCirurgica;
     }
-    public LocalDate getDataPrevista(){ 
+    public LocalDate getDataPrevista () {
         return dataPrevista; 
     }
-    public void setDataPrevista(LocalDate dataPrevista){ 
+    public void setDataPrevista (LocalDate dataPrevista) {
         this.dataPrevista = dataPrevista; 
     }
-    public LocalTime getHorarioPrevisto(){ 
+    public LocalTime getHorarioPrevisto () {
         return horarioPrevisto; 
     }
-    public void setHorarioPrevisto(LocalTime horarioPrevisto){ 
+    public void setHorarioPrevisto (LocalTime horarioPrevisto) {
         this.horarioPrevisto = horarioPrevisto; 
     }
-    public int getDuracaoMinutos() {
+    public int getDuracaoMinutos () {
         return duracaoMinutos;
     }
-    public void setDuracaoMinutos(int duracaoMinutos) {
+    public void setDuracaoMinutos (int duracaoMinutos) {
         this.duracaoMinutos = duracaoMinutos;
     }
-    public LocalDate getDataReal(){ 
+    public LocalDate getDataReal () {
         return dataReal; 
     }
-    public void setDataReal(LocalDate dataReal){ 
+    public void setDataReal (LocalDate dataReal) {
         this.dataReal = dataReal; 
     }
-    public LocalTime getHorarioReal(){
+    public LocalTime getHorarioReal () {
         return horarioReal; 
     }
-    public void setHorarioReal(LocalTime horarioReal){ 
+    public void setHorarioReal (LocalTime horarioReal) {
         this.horarioReal = horarioReal; 
     }
-    public StatusCirurgia getStatus(){ 
+    public StatusCirurgia getStatus () {
         return status; 
     }
-    public void setStatus(StatusCirurgia status){ 
+    public void setStatus (StatusCirurgia status) {
         this.status = status; 
     }
 }

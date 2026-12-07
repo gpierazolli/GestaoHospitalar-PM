@@ -42,9 +42,10 @@ public abstract class Profissional {
     @Column(length = 150)
     protected String email;
 
-    public Profissional(){}
+    public Profissional () {
+    }
 
-    public Profissional(Long id, String nome, String registroProfissional,
+    public Profissional (Long id, String nome, String registroProfissional,
                        String telefone, String email) {
         this.id = id;
         this.nome = nome;
@@ -53,45 +54,42 @@ public abstract class Profissional {
         this.email = email;
     }
 
-    /**
-     * Polimorfismo: cada tipo de profissional decide se atende a especialidade (ou área) solicitada.
-     */
-    public abstract boolean atende(String especialidade);
+    public abstract boolean atende (String especialidade);
 
-    public Long getId(){ 
+    public Long getId () {
         return id; 
     }
-    public void setId(Long id){ 
+    public void setId (Long id) {
         this.id = id; 
     }
-    public String getNome(){ 
+    public String getNome () {
         return nome; 
     }
-    public void setNome(String nome){ 
+    public void setNome (String nome) {
         this.nome = nome; 
     }
-    public String getRegistroProfissional(){ 
+    public String getRegistroProfissional () {
         return registroProfissional; 
     }
-    public void setRegistroProfissional(String registroProfissional){ 
+    public void setRegistroProfissional (String registroProfissional) {
         this.registroProfissional = registroProfissional; 
     }
-    public String getUf() {
+    public String getUf () {
         return uf;
     }
-    public void setUf(String uf) {
+    public void setUf (String uf) {
         this.uf = uf;
     }
-    public String getTelefone(){ 
+    public String getTelefone () {
         return telefone; 
     }
-    public void setTelefone(String telefone){ 
+    public void setTelefone (String telefone) {
         this.telefone = telefone; 
     }
-    public String getEmail(){ 
+    public String getEmail () {
         return email; 
     }
-    public void setEmail(String email){ 
+    public void setEmail (String email) {
         this.email = email; 
     }
 }

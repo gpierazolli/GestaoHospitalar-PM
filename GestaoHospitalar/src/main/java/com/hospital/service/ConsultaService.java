@@ -11,38 +11,36 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-/** Agendamento de consultas (rotina e especializada) e emergências. */
 @Service
 public class ConsultaService {
     private final AgendaRepositorio agenda;
     private final DisponibilidadeService disponibilidade;
 
-    public ConsultaService(AgendaRepositorio agenda, DisponibilidadeService disponibilidade) {
+    public ConsultaService (AgendaRepositorio agenda, DisponibilidadeService disponibilidade) {
         this.agenda = agenda;
         this.disponibilidade = disponibilidade;
     }
 
     @Transactional(readOnly = true)
-    public List<Consulta> listar() {
+    public List<Consulta> listar () {
         return agenda.listarConsultas();
     }
 
     @Transactional(readOnly = true)
-    public Consulta buscar(Long id) {
+    public Consulta buscar (Long id) {
         return agenda.buscarConsulta(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Registro não encontrado: " + id));
     }
 
     @Transactional
-    public Consulta cadastrar(Consulta item) {
-        // o id vem sempre do banco: ignora o que o cliente enviou (senão a checagem de conflito poderia pular outro registro)
+    public Consulta cadastrar (Consulta item) {
         if (item != null) item.setId(null);
         validar(item);
         return agenda.salvar(item);
     }
 
     @Transactional
-    public Consulta atualizar(Long id, Consulta item) {
+    public Consulta atualizar (Long id, Consulta item) {
         Consulta existente = buscar(id);
         if (item != null && existente.getTipoAtendimento() != item.getTipoAtendimento()) {
             throw new IllegalArgumentException("Não é possível mudar o tipo de um atendimento já agendado.");
@@ -53,16 +51,12 @@ public class ConsultaService {
     }
 
     @Transactional
-    public void excluir(Long id) {
+    public void excluir (Long id) {
         buscar(id);
         agenda.excluirConsulta(id);
     }
 
-    /**
-     * Ordem das regras: dados obrigatórios (400) -> compatibilidade do profissional (422)
-     * -> disponibilidade de horário (409).
-     */
-    void validar(Consulta item) {
+    void validar (Consulta item) {
         if (item == null) throw new IllegalArgumentException("Corpo da requisição obrigatório.");
         if (item.getPaciente() == null || item.getProfissional() == null
                 || item.getData() == null || item.getHorario() == null) {

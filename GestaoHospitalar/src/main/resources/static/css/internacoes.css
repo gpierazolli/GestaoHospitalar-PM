@@ -1,5 +1,3 @@
-/* Estilos de internacoes. */
-
 .quartos-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -63,7 +61,6 @@
     padding: 25px 0;
 }
 
-/* Ajustes para telas menores. */
 
 @media (max-width: 1000px) {
     .quartos-grid {

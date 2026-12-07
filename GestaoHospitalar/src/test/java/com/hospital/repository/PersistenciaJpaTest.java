@@ -25,7 +25,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
 
-/** Valida o mapeamento JPA contra um banco H2 real (em memória): tipos, relacionamentos e consultas da agenda. */
 @DataJpaTest
 @Import(AgendaRepositorioJpa.class)
 class PersistenciaJpaTest {
@@ -40,7 +39,7 @@ class PersistenciaJpaTest {
 
     @Test
     @DisplayName("persiste especialista com especialidade e cirurgião com várias áreas cirúrgicas")
-    void persisteProfissionaisComRelacionamentos() {
+    void persisteProfissionaisComRelacionamentos () {
         MedicoEspecialista especialista = new MedicoEspecialista();
         especialista.setNome("Dra. Maria");
         especialista.setRegistroProfissional("67890");
@@ -69,7 +68,7 @@ class PersistenciaJpaTest {
 
     @Test
     @DisplayName("persiste emergência e cirurgia e as encontra pelas consultas da agenda")
-    void persisteAtendimentosEConsultasDaAgenda() {
+    void persisteAtendimentosEConsultasDaAgenda () {
         Paciente paciente = pacientes.save(new Paciente(null, "Ana", "000.000.000-00", "(31) 99999-0000", null));
         Cirurgiao cirurgiao = new Cirurgiao();
         cirurgiao.setNome("Dra. Helena");

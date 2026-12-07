@@ -11,14 +11,13 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Listas de apoio usadas pelas telas (especialidades, áreas cirúrgicas e salas). */
 @Service
 public class CatalogoService {
     private final EspecialidadeRepository especialidades;
     private final AreaCirurgicaRepository areas;
     private final SalaCirurgicaRepository salas;
 
-    public CatalogoService(EspecialidadeRepository especialidades, AreaCirurgicaRepository areas,
+    public CatalogoService (EspecialidadeRepository especialidades, AreaCirurgicaRepository areas,
                            SalaCirurgicaRepository salas) {
         this.especialidades = especialidades;
         this.areas = areas;
@@ -26,22 +25,22 @@ public class CatalogoService {
     }
 
     @Transactional(readOnly = true)
-    public List<Especialidade> listarEspecialidades() {
+    public List<Especialidade> listarEspecialidades () {
         return especialidades.findAll();
     }
 
     @Transactional(readOnly = true)
-    public List<AreaCirurgica> listarAreasCirurgicas() {
+    public List<AreaCirurgica> listarAreasCirurgicas () {
         return areas.findAll();
     }
 
     @Transactional(readOnly = true)
-    public List<SalaCirurgica> listarSalas() {
+    public List<SalaCirurgica> listarSalas () {
         return salas.findAll();
     }
 
     @Transactional
-    public SalaCirurgica cadastrarSala(SalaCirurgica sala) {
+    public SalaCirurgica cadastrarSala (SalaCirurgica sala) {
         if (sala == null || Textos.vazio(sala.getNome())) {
             throw new IllegalArgumentException("O nome da sala é obrigatório.");
         }

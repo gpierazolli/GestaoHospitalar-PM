@@ -14,7 +14,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
 
-/** Implementação em memória da agenda, usada só nos testes unitários das regras de negócio. */
 public class AgendaRepositorioEmMemoria implements AgendaRepositorio {
     private final AtomicLong sequencia = new AtomicLong(1);
     private final Map<Long, Paciente> pacientes = new LinkedHashMap<>();
@@ -23,30 +22,30 @@ public class AgendaRepositorioEmMemoria implements AgendaRepositorio {
     private final Map<Long, Consulta> consultas = new LinkedHashMap<>();
     private final Map<Long, ProcedimentoCirurgico> cirurgias = new LinkedHashMap<>();
 
-    public Paciente adicionar(Paciente paciente) {
+    public Paciente adicionar (Paciente paciente) {
         paciente.setId(sequencia.getAndIncrement());
         pacientes.put(paciente.getId(), paciente);
         return paciente;
     }
 
-    public <P extends Profissional> P adicionar(P profissional) {
+    public <P extends Profissional> P adicionar (P profissional) {
         profissional.setId(sequencia.getAndIncrement());
         profissionais.put(profissional.getId(), profissional);
         return profissional;
     }
 
     @Override
-    public Optional<Paciente> buscarPaciente(Long id) {
+    public Optional<Paciente> buscarPaciente (Long id) {
         return Optional.ofNullable(pacientes.get(id));
     }
 
     @Override
-    public Optional<Profissional> buscarProfissional(Long id) {
+    public Optional<Profissional> buscarProfissional (Long id) {
         return Optional.ofNullable(profissionais.get(id));
     }
 
     @Override
-    public SalaCirurgica obterSala(SalaCirurgica referencia) {
+    public SalaCirurgica obterSala (SalaCirurgica referencia) {
         if (referencia == null) return null;
         if (referencia.getId() != null) return salas.get(referencia.getId());
         if (referencia.getNome() == null || referencia.getNome().isBlank()) return null;
@@ -62,51 +61,51 @@ public class AgendaRepositorioEmMemoria implements AgendaRepositorio {
     }
 
     @Override
-    public List<Consulta> listarConsultas() {
+    public List<Consulta> listarConsultas () {
         return new ArrayList<>(consultas.values());
     }
 
     @Override
-    public Optional<Consulta> buscarConsulta(Long id) {
+    public Optional<Consulta> buscarConsulta (Long id) {
         return Optional.ofNullable(consultas.get(id));
     }
 
     @Override
-    public Consulta salvar(Consulta consulta) {
+    public Consulta salvar (Consulta consulta) {
         if (consulta.getId() == null) consulta.setId(sequencia.getAndIncrement());
         consultas.put(consulta.getId(), consulta);
         return consulta;
     }
 
     @Override
-    public void excluirConsulta(Long id) {
+    public void excluirConsulta (Long id) {
         consultas.remove(id);
     }
 
     @Override
-    public List<ProcedimentoCirurgico> listarCirurgias() {
+    public List<ProcedimentoCirurgico> listarCirurgias () {
         return new ArrayList<>(cirurgias.values());
     }
 
     @Override
-    public Optional<ProcedimentoCirurgico> buscarCirurgia(Long id) {
+    public Optional<ProcedimentoCirurgico> buscarCirurgia (Long id) {
         return Optional.ofNullable(cirurgias.get(id));
     }
 
     @Override
-    public ProcedimentoCirurgico salvar(ProcedimentoCirurgico cirurgia) {
+    public ProcedimentoCirurgico salvar (ProcedimentoCirurgico cirurgia) {
         if (cirurgia.getId() == null) cirurgia.setId(sequencia.getAndIncrement());
         cirurgias.put(cirurgia.getId(), cirurgia);
         return cirurgia;
     }
 
     @Override
-    public void excluirCirurgia(Long id) {
+    public void excluirCirurgia (Long id) {
         cirurgias.remove(id);
     }
 
     @Override
-    public List<Atendimento> atendimentosDoProfissional(Long profissionalId, LocalDate data) {
+    public List<Atendimento> atendimentosDoProfissional (Long profissionalId, LocalDate data) {
         List<Atendimento> resultado = new ArrayList<>();
         consultas.values().stream()
                 .filter(c -> c.getProfissional().getId().equals(profissionalId) && c.getData().equals(data))
@@ -118,7 +117,7 @@ public class AgendaRepositorioEmMemoria implements AgendaRepositorio {
     }
 
     @Override
-    public List<Atendimento> atendimentosDoPaciente(Long pacienteId, LocalDate data) {
+    public List<Atendimento> atendimentosDoPaciente (Long pacienteId, LocalDate data) {
         List<Atendimento> resultado = new ArrayList<>();
         consultas.values().stream()
                 .filter(c -> c.getPaciente().getId().equals(pacienteId) && c.getData().equals(data))
@@ -130,7 +129,7 @@ public class AgendaRepositorioEmMemoria implements AgendaRepositorio {
     }
 
     @Override
-    public List<ProcedimentoCirurgico> cirurgiasDaSala(Long salaId, LocalDate data) {
+    public List<ProcedimentoCirurgico> cirurgiasDaSala (Long salaId, LocalDate data) {
         List<ProcedimentoCirurgico> resultado = new ArrayList<>();
         for (ProcedimentoCirurgico c : cirurgias.values()) {
             if (c.getSalaCirurgica().getId().equals(salaId) && c.getData().equals(data)) resultado.add(c);

@@ -21,7 +21,7 @@ public class AgendaRepositorioJpa implements AgendaRepositorio {
     private final ConsultaRepository consultas;
     private final ProcedimentoCirurgicoRepository cirurgias;
 
-    public AgendaRepositorioJpa(PacienteRepository pacientes, ProfissionalRepository profissionais,
+    public AgendaRepositorioJpa (PacienteRepository pacientes, ProfissionalRepository profissionais,
                                 SalaCirurgicaRepository salas, ConsultaRepository consultas,
                                 ProcedimentoCirurgicoRepository cirurgias) {
         this.pacientes = pacientes;
@@ -32,17 +32,17 @@ public class AgendaRepositorioJpa implements AgendaRepositorio {
     }
 
     @Override
-    public Optional<Paciente> buscarPaciente(Long id) {
+    public Optional<Paciente> buscarPaciente (Long id) {
         return id == null ? Optional.empty() : pacientes.findById(id);
     }
 
     @Override
-    public Optional<Profissional> buscarProfissional(Long id) {
+    public Optional<Profissional> buscarProfissional (Long id) {
         return id == null ? Optional.empty() : profissionais.findById(id);
     }
 
     @Override
-    public SalaCirurgica obterSala(SalaCirurgica referencia) {
+    public SalaCirurgica obterSala (SalaCirurgica referencia) {
         if (referencia == null) return null;
         if (referencia.getId() != null) return salas.findById(referencia.getId()).orElse(null);
         if (Textos.vazio(referencia.getNome())) return null;
@@ -51,61 +51,61 @@ public class AgendaRepositorioJpa implements AgendaRepositorio {
     }
 
     @Override
-    public List<Consulta> listarConsultas() {
+    public List<Consulta> listarConsultas () {
         return consultas.findAll();
     }
 
     @Override
-    public Optional<Consulta> buscarConsulta(Long id) {
+    public Optional<Consulta> buscarConsulta (Long id) {
         return consultas.findById(id);
     }
 
     @Override
-    public Consulta salvar(Consulta consulta) {
+    public Consulta salvar (Consulta consulta) {
         return consultas.save(consulta);
     }
 
     @Override
-    public void excluirConsulta(Long id) {
+    public void excluirConsulta (Long id) {
         consultas.deleteById(id);
     }
 
     @Override
-    public List<ProcedimentoCirurgico> listarCirurgias() {
+    public List<ProcedimentoCirurgico> listarCirurgias () {
         return cirurgias.findAll();
     }
 
     @Override
-    public Optional<ProcedimentoCirurgico> buscarCirurgia(Long id) {
+    public Optional<ProcedimentoCirurgico> buscarCirurgia (Long id) {
         return cirurgias.findById(id);
     }
 
     @Override
-    public ProcedimentoCirurgico salvar(ProcedimentoCirurgico cirurgia) {
+    public ProcedimentoCirurgico salvar (ProcedimentoCirurgico cirurgia) {
         return cirurgias.save(cirurgia);
     }
 
     @Override
-    public void excluirCirurgia(Long id) {
+    public void excluirCirurgia (Long id) {
         cirurgias.deleteById(id);
     }
 
     @Override
-    public List<Atendimento> atendimentosDoProfissional(Long profissionalId, LocalDate data) {
+    public List<Atendimento> atendimentosDoProfissional (Long profissionalId, LocalDate data) {
         List<Atendimento> resultado = new ArrayList<>(consultas.findByProfissionalIdAndData(profissionalId, data));
         resultado.addAll(cirurgias.findByCirurgiaoIdAndDataPrevista(profissionalId, data));
         return resultado;
     }
 
     @Override
-    public List<Atendimento> atendimentosDoPaciente(Long pacienteId, LocalDate data) {
+    public List<Atendimento> atendimentosDoPaciente (Long pacienteId, LocalDate data) {
         List<Atendimento> resultado = new ArrayList<>(consultas.findByPacienteIdAndData(pacienteId, data));
         resultado.addAll(cirurgias.findByPacienteIdAndDataPrevista(pacienteId, data));
         return resultado;
     }
 
     @Override
-    public List<ProcedimentoCirurgico> cirurgiasDaSala(Long salaId, LocalDate data) {
+    public List<ProcedimentoCirurgico> cirurgiasDaSala (Long salaId, LocalDate data) {
         return cirurgias.findBySalaCirurgicaIdAndDataPrevista(salaId, data);
     }
 }

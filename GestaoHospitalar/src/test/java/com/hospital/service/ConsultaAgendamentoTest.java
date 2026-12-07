@@ -26,10 +26,9 @@ import org.junit.jupiter.api.Test;
 @DisplayName("Agenda de consultas e emergências")
 class ConsultaAgendamentoTest extends AgendaTestBase {
 
-    // ---------- sucesso ----------
     @Test
     @DisplayName("agenda consulta de rotina com médico clínico")
-    void agendaConsultaDeRotinaComSucesso() {
+    void agendaConsultaDeRotinaComSucesso () {
         Paciente ana = novoPaciente("Ana");
         MedicoClinico carlos = novoClinico("Dr. Carlos");
 
@@ -43,7 +42,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("agenda consulta especializada quando a especialidade confere (ignorando acento e caixa)")
-    void agendaConsultaEspecializadaComSucesso() {
+    void agendaConsultaEspecializadaComSucesso () {
         Paciente joao = novoPaciente("João");
         MedicoEspecialista maria = novoEspecialista("Dra. Maria", "Cardiologia");
 
@@ -54,7 +53,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("agenda emergência e usa 60 minutos como duração padrão")
-    void agendaEmergenciaComSucesso() {
+    void agendaEmergenciaComSucesso () {
         Paciente lucas = novoPaciente("Lucas");
         MedicoClinico carlos = novoClinico("Dr. Carlos");
 
@@ -65,7 +64,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("atendimentos em sequência (um começa quando o outro termina) não conflitam")
-    void permiteAtendimentosEmSequencia() {
+    void permiteAtendimentosEmSequencia () {
         MedicoClinico carlos = novoClinico("Dr. Carlos");
         consultaService.cadastrar(rotina(novoPaciente("Ana"), carlos, "08:00"));
 
@@ -74,7 +73,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("o mesmo profissional pode atender em dias diferentes no mesmo horário")
-    void permiteMesmoHorarioEmOutroDia() {
+    void permiteMesmoHorarioEmOutroDia () {
         MedicoClinico carlos = novoClinico("Dr. Carlos");
         Paciente ana = novoPaciente("Ana");
         consultaService.cadastrar(rotina(ana, carlos, "08:00"));
@@ -85,10 +84,9 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
         assertDoesNotThrow(() -> consultaService.cadastrar(outroDia));
     }
 
-    // ---------- conflito de horário ----------
     @Test
     @DisplayName("rejeita horário ocupado do profissional")
-    void rejeitaHorarioOcupadoDoProfissional() {
+    void rejeitaHorarioOcupadoDoProfissional () {
         MedicoClinico carlos = novoClinico("Dr. Carlos");
         consultaService.cadastrar(rotina(novoPaciente("Ana"), carlos, "08:00"));
 
@@ -102,7 +100,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("rejeita paciente com dois atendimentos simultâneos")
-    void rejeitaPacienteComAtendimentoSimultaneo() {
+    void rejeitaPacienteComAtendimentoSimultaneo () {
         Paciente ana = novoPaciente("Ana");
         consultaService.cadastrar(rotina(ana, novoClinico("Dr. Carlos"), "08:00"));
 
@@ -115,7 +113,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("emergência ocupa o profissional: consulta no meio dela é rejeitada")
-    void emergenciaImpedeConsultaDoMesmoProfissional() {
+    void emergenciaImpedeConsultaDoMesmoProfissional () {
         MedicoClinico carlos = novoClinico("Dr. Carlos");
         consultaService.cadastrar(emergencia(novoPaciente("Lucas"), carlos, Prioridade.ALTA, "09:00"));
 
@@ -125,7 +123,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("consulta ocupa o profissional: emergência no mesmo horário é rejeitada")
-    void consultaImpedeEmergenciaDoMesmoProfissional() {
+    void consultaImpedeEmergenciaDoMesmoProfissional () {
         MedicoClinico carlos = novoClinico("Dr. Carlos");
         consultaService.cadastrar(rotina(novoPaciente("Ana"), carlos, "09:00"));
 
@@ -135,7 +133,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("consulta cancelada libera o horário")
-    void consultaCanceladaLiberaHorario() {
+    void consultaCanceladaLiberaHorario () {
         MedicoClinico carlos = novoClinico("Dr. Carlos");
         Consulta primeira = consultaService.cadastrar(rotina(novoPaciente("Ana"), carlos, "08:00"));
         primeira.setStatus(StatusConsulta.CANCELADA);
@@ -145,7 +143,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("editar uma consulta não conflita com ela mesma")
-    void atualizarNaoConflitaComElaMesma() {
+    void atualizarNaoConflitaComElaMesma () {
         MedicoClinico carlos = novoClinico("Dr. Carlos");
         Paciente ana = novoPaciente("Ana");
         Consulta salva = consultaService.cadastrar(rotina(ana, carlos, "08:00"));
@@ -160,7 +158,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("editar para um horário ocupado por outro atendimento é rejeitado")
-    void atualizarParaHorarioOcupadoLanca() {
+    void atualizarParaHorarioOcupadoLanca () {
         MedicoClinico carlos = novoClinico("Dr. Carlos");
         consultaService.cadastrar(rotina(novoPaciente("Ana"), carlos, "08:00"));
         Consulta segunda = consultaService.cadastrar(rotina(novoPaciente("Bia"), carlos, "09:00"));
@@ -171,10 +169,9 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
                 () -> consultaService.atualizar(segunda.getId(), alterada));
     }
 
-    // ---------- compatibilidade do profissional ----------
     @Test
     @DisplayName("consulta de rotina exige médico clínico")
-    void rejeitaRotinaComEspecialista() {
+    void rejeitaRotinaComEspecialista () {
         Paciente ana = novoPaciente("Ana");
         MedicoEspecialista maria = novoEspecialista("Dra. Maria", "Cardiologia");
 
@@ -187,7 +184,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("consulta especializada exige a mesma especialidade do profissional")
-    void rejeitaEspecialidadeDiferente() {
+    void rejeitaEspecialidadeDiferente () {
         Paciente ana = novoPaciente("Ana");
         MedicoEspecialista pedro = novoEspecialista("Dr. Pedro", "Ortopedia");
 
@@ -199,14 +196,14 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("consulta especializada não pode ser feita por médico clínico")
-    void rejeitaEspecializadaComClinico() {
+    void rejeitaEspecializadaComClinico () {
         assertThrows(ProfissionalIncompativelException.class,
                 () -> consultaService.cadastrar(especializada(novoPaciente("Ana"), novoClinico("Dr. Carlos"), "Cardiologia", "08:00")));
     }
 
     @Test
     @DisplayName("emergência com especialidade solicitada exige profissional que a atenda")
-    void rejeitaEmergenciaComEspecialidadeIncompativel() {
+    void rejeitaEmergenciaComEspecialidadeIncompativel () {
         MedicoEspecialista pedro = novoEspecialista("Dr. Pedro", "Ortopedia");
         AtendimentoEmergencia emergencia = emergencia(novoPaciente("Lucas"), pedro, Prioridade.ALTA, "08:00");
         emergencia.setEspecialidade("Cardiologia");
@@ -216,7 +213,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("incompatibilidade é verificada antes da disponibilidade")
-    void incompatibilidadeTemPrioridadeSobreConflito() {
+    void incompatibilidadeTemPrioridadeSobreConflito () {
         MedicoEspecialista maria = novoEspecialista("Dra. Maria", "Cardiologia");
         consultaService.cadastrar(especializada(novoPaciente("Ana"), maria, "Cardiologia", "08:00"));
 
@@ -224,10 +221,9 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
                 () -> consultaService.cadastrar(rotina(novoPaciente("Bia"), maria, "08:00")));
     }
 
-    // ---------- dados inválidos ----------
     @Test
     @DisplayName("rejeita agendamento sem paciente, profissional, data ou horário")
-    void rejeitaDadosObrigatoriosAusentes() {
+    void rejeitaDadosObrigatoriosAusentes () {
         ConsultaRotina incompleta = new ConsultaRotina();
 
         assertThrows(IllegalArgumentException.class, () -> consultaService.cadastrar(incompleta));
@@ -235,7 +231,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("emergência sem prioridade é rejeitada")
-    void rejeitaEmergenciaSemPrioridade() {
+    void rejeitaEmergenciaSemPrioridade () {
         AtendimentoEmergencia emergencia = emergencia(novoPaciente("Lucas"), novoClinico("Dr. Carlos"), null, "08:00");
 
         assertThrows(IllegalArgumentException.class, () -> consultaService.cadastrar(emergencia));
@@ -243,7 +239,7 @@ class ConsultaAgendamentoTest extends AgendaTestBase {
 
     @Test
     @DisplayName("rejeita paciente ou profissional inexistentes")
-    void rejeitaReferenciasInexistentes() {
+    void rejeitaReferenciasInexistentes () {
         Paciente fantasma = new Paciente();
         fantasma.setId(999L);
 

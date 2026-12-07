@@ -13,7 +13,6 @@ formulario.addEventListener("submit", cadastrarMedico);
 tabelaMedicos.addEventListener("click", selecionarMedico);
 document.getElementById("editar-detalhes").addEventListener("click", editarMedico);
 campoTipo.addEventListener("change", ajustarCamposPorTipo);
-// roda depois do limparFormulario() do cadastro.js (que também escuta o "close")
 modal.addEventListener("close", function () {
     campoTipo.disabled = false;
     ajustarCamposPorTipo();
@@ -39,7 +38,6 @@ async function carregarAreas() {
     for (const area of areas) lista.appendChild(new Option(area.nome));
 }
 
-// Cada tipo de profissional pede campos diferentes: especialista -> especialidade; cirurgião -> áreas cirúrgicas.
 function ajustarCamposPorTipo() {
     const tipo = campoTipo.value;
     document.getElementById("grupo-especialidade").hidden = tipo !== "especialista";
@@ -92,7 +90,7 @@ function editarMedico() {
     document.getElementById("crm").value = dados.registroProfissional;
     document.getElementById("uf").value = dados.uf || "";
     campoTipo.value = dados.tipo;
-    campoTipo.disabled = true; // o tipo não muda depois de cadastrado
+    campoTipo.disabled = true;
     campoEspecialidade.value = dados.tipo === "especialista" ? dados.especialidade : "";
     campoAreas.value = dados.tipo === "cirurgiao" ? (dados.areasCirurgicas || []).join(", ") : "";
     document.getElementById("telefone").value = dados.telefone || "";
@@ -121,7 +119,6 @@ function cadastrarMedico(evento) {
         dados.areasCirurgicas = campoAreas.value.split(",").map(function (area) { return area.trim(); }).filter(Boolean);
     }
 
-    // Grava na API (e portanto no banco); a linha da tabela é montada com a resposta do servidor.
     salvarRegistro("/profissionais", dados, tabelaMedicos, preencherLinhaMedico, function () {
         pesquisarMedico();
         carregarAreas().catch(console.error);

@@ -9,29 +9,29 @@ import java.util.Collection;
 @RequestMapping("/quartos")
 public class QuartoController {
     private final QuartoService service;
-    public QuartoController(QuartoService service) { 
+    public QuartoController (QuartoService service) {
         this.service = service; 
     }
 
     @GetMapping 
-    public Collection<Quarto> listar() { 
+    public Collection<Quarto> listar () {
         return service.listar(); 
     }
     @GetMapping("/{id}") 
-    public Quarto buscar(@PathVariable Long id) { 
+    public Quarto buscar (@PathVariable Long id) {
         return service.buscar(id); 
     }
     @PostMapping 
-    public Quarto cadastrar(@RequestBody Quarto item) { 
+    public Quarto cadastrar (@RequestBody Quarto item) {
         return service.cadastrar(item); 
     }
     @PutMapping
     ("/{id}") 
-    public Quarto atualizar(@PathVariable Long id, @RequestBody Quarto item) { 
+    public Quarto atualizar (@PathVariable Long id, @RequestBody Quarto item) {
         return service.atualizar(id, item); 
     }
     @DeleteMapping("/{id}") 
-    public void excluir(@PathVariable Long id) { 
+    public void excluir (@PathVariable Long id) {
         service.excluir(id); 
     }
 }

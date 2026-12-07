@@ -9,31 +9,31 @@ import java.util.Collection;
 @RequestMapping("/internacoes")
 public class InternacaoController {
     private final InternacaoService service;
-    public InternacaoController(InternacaoService service) { 
+    public InternacaoController (InternacaoService service) {
         this.service = service; 
     }
 
     @GetMapping 
-    public Collection<Internacao> listar() { 
+    public Collection<Internacao> listar () {
         return service.listar(); 
     }
     @GetMapping
     ("/{id}") 
-    public Internacao buscar(@PathVariable Long id) { 
+    public Internacao buscar (@PathVariable Long id) {
         return service.buscar(id); 
     }
     @PostMapping 
-    public Internacao cadastrar(@RequestBody Internacao item) { 
+    public Internacao cadastrar (@RequestBody Internacao item) {
         return service.cadastrar(item); 
     }
     @PutMapping
     ("/{id}") 
-    public Internacao atualizar(@PathVariable Long id, @RequestBody Internacao item) { 
+    public Internacao atualizar (@PathVariable Long id, @RequestBody Internacao item) {
         return service.atualizar(id, item); 
     }
     @DeleteMapping
     ("/{id}") 
-    public void excluir(@PathVariable Long id) { 
+    public void excluir (@PathVariable Long id) {
         service.excluir(id); 
     }
 }

@@ -18,52 +18,51 @@ public class AtendimentoEmergencia extends Consulta {
     @Column(length = 20)
     private Prioridade prioridade;
 
-    /** Opcional: quando informada, o profissional precisa atendê-la. */
     @Column(length = 80)
     private String especialidade;
 
-    public AtendimentoEmergencia() {
+    public AtendimentoEmergencia () {
         this.duracaoMinutos = DURACAO_PADRAO_MINUTOS;
     }
 
-    public Prioridade getPrioridade(){ 
+    public Prioridade getPrioridade () {
         return prioridade; 
     }
-    public void setPrioridade(Prioridade prioridade){ 
+    public void setPrioridade (Prioridade prioridade) {
         this.prioridade = prioridade; 
     }
-    public String getEspecialidade() {
+    public String getEspecialidade () {
         return especialidade;
     }
-    public void setEspecialidade(String especialidade) {
+    public void setEspecialidade (String especialidade) {
         this.especialidade = especialidade;
     }
 
     @Override
-    public void validarDadosEspecificos() {
+    public void validarDadosEspecificos () {
         if (prioridade == null) {
             throw new IllegalArgumentException("Informe a prioridade da emergência.");
         }
     }
 
     @Override
-    public boolean profissionalCompativel() {
+    public boolean profissionalCompativel () {
         return profissional != null && (Textos.vazio(especialidade) || profissional.atende(especialidade));
     }
 
     @Override
-    public String mensagemIncompatibilidade() {
+    public String mensagemIncompatibilidade () {
         String nome = profissional == null ? "O profissional" : profissional.getNome();
         return nome + " não atende a especialidade solicitada (" + especialidade + ").";
     }
 
     @Override
-    public boolean validarAtendimento() {
+    public boolean validarAtendimento () {
         return paciente != null && prioridade != null && profissionalCompativel();
     }
 
     @Override
-    public TipoAtendimento getTipoAtendimento() {
+    public TipoAtendimento getTipoAtendimento () {
         return TipoAtendimento.EMERGENCIA;
     }
 }

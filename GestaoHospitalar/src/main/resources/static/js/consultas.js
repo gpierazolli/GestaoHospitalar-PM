@@ -32,7 +32,6 @@ formulario.addEventListener("submit", cadastrarConsulta);
 tabelaConsulta.addEventListener("click", selecionarConsulta);
 document.getElementById("editar-detalhes").addEventListener("click", editarConsulta);
 pesquisaConsulta.addEventListener("input", pesquisarConsulta);
-// roda depois do limparFormulario() do cadastro.js (que também escuta o "close")
 modal.addEventListener("close", function () {
     campoTipo.disabled = false;
     ajustarCamposPorTipo();
@@ -74,7 +73,6 @@ function recarregar() {
     });
 }
 
-// Os filtros são enviados à API, que os aplica com Predicate/Comparator.
 async function carregarAtendimentos() {
     const parametros = new URLSearchParams();
     const filtros = {
@@ -83,7 +81,6 @@ async function carregarAtendimentos() {
         situacao: document.getElementById("filtro-situacao").value,
         tipo: document.getElementById("filtro-tipo").value,
     };
-    // /atendimentos/emergencias só aceita filtros de paciente, profissional e situação
     if (ordenarPorPrioridade) delete filtros.tipo;
     for (const [nome, valor] of Object.entries(filtros)) {
         if (valor) parametros.set(nome, valor);
@@ -155,7 +152,6 @@ function visualizarConsulta() {
 async function editarConsulta() {
     const resumo = registroSelecionado.registro;
     if (resumo.categoria === "CIRURGIA") {
-        // cirurgias são editadas na própria tela de cirurgias
         window.location.href = "cirurgias.html";
         return;
     }
@@ -170,7 +166,7 @@ async function editarConsulta() {
         return;
     }
     campoTipo.value = consulta.tipo;
-    campoTipo.disabled = true; // o tipo não muda depois de agendado
+    campoTipo.disabled = true;
     document.getElementById("prioridade").value = consulta.prioridade || "";
     document.getElementById("paciente").value = consulta.paciente.id;
     campoMedico.value = consulta.profissional.id;
@@ -221,14 +217,12 @@ async function cadastrarConsulta(evento) {
     };
     const duracao = document.getElementById("duracao").value;
     if (duracao) dados.duracaoMinutos = Number(duracao);
-    // consulta especializada: a especialidade solicitada é a do médico escolhido
     if (tipo === "especializada") dados.especialidade = document.getElementById("especialidade").value;
     if (tipo === "emergencia") dados.prioridade = document.getElementById("prioridade").value;
 
     const emEdicao = registroEmEdicao;
     botaoSalvar.disabled = true;
     try {
-        // as regras de agenda (conflitos e compatibilidade) são validadas pela API
         await requisitarCadastro(emEdicao ? "/consultas/" + emEdicao.registro.id : "/consultas", {
             method: emEdicao ? "PUT" : "POST",
             headers: { "Content-Type": "application/json" },

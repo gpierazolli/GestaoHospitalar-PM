@@ -5,5 +5,5 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface EspecialidadeRepository extends JpaRepository<Especialidade, Long> {
-    Optional<Especialidade> findByNomeIgnoreCase(String nome);
+    Optional<Especialidade> findByNomeIgnoreCase (String nome);
 }

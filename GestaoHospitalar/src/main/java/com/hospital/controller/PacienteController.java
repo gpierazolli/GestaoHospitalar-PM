@@ -9,31 +9,29 @@ import java.util.Collection;
 @RequestMapping("/pacientes")
 public class PacienteController {
     private final PacienteService service;
-    public PacienteController(PacienteService service) { 
+    public PacienteController (PacienteService service) {
         this.service = service; 
     }
 
     @GetMapping 
-    public Collection<Paciente> listar() { 
+    public Collection<Paciente> listar () {
         return service.listar(); 
     }
     @GetMapping
     ("/{id}") 
-    public Paciente buscar(@PathVariable Long id) { 
+    public Paciente buscar (@PathVariable Long id) {
         return service.buscar(id); 
     }
     @PostMapping 
-    public Paciente cadastrar(@RequestBody Paciente item) { 
+    public Paciente cadastrar (@RequestBody Paciente item) {
         return service.cadastrar(item); 
     }
-    @PutMapping
-    ("/{id}") 
-    public Paciente atualizar(@PathVariable Long id, @RequestBody Paciente item) { 
+    @PutMapping("/{id}")
+    public Paciente atualizar (@PathVariable Long id, @RequestBody Paciente item) {
         return service.atualizar(id, item); 
     }
-    @DeleteMapping
-    ("/{id}") 
-    public void excluir(@PathVariable Long id) { 
+    @DeleteMapping("/{id}")
+    public void excluir (@PathVariable Long id) {
         service.excluir(id); 
     }
 }

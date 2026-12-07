@@ -29,7 +29,6 @@ iniciarListagem(async function () {
     await carregarCirurgias();
 });
 
-// Áreas cirúrgicas e salas já cadastradas (a sala nova é criada ao agendar).
 async function carregarCatalogo() {
     const areas = await requisitarCadastro("/areas-cirurgicas");
     const salas = await requisitarCadastro("/salas-cirurgicas");
@@ -125,7 +124,6 @@ function cadastrarCirurgia(evento) {
         status: document.getElementById("status").value,
     };
 
-    // A API valida sala, cirurgião, paciente e habilitação antes de gravar no banco.
     salvarRegistro("/cirurgias", dados, tabelaCirurgia, preencherLinhaCirurgia, function () {
         pesquisarCirurgia();
         carregarCatalogo().catch(console.error);

@@ -9,34 +9,34 @@ public class Quarto {
     private int capacidade = 1;
     private boolean disponivel = true;
 
-public Long getId(){ 
+public Long getId () {
     return id; 
 } 
-public void setId(Long id){ 
+public void setId (Long id) {
     this.id=id; 
 }
-public String getNumero(){ 
+public String getNumero () {
     return numero; 
 } 
-public void setNumero(String v){ 
+public void setNumero (String v) {
     numero=v; 
 }
-public TipoQuarto getTipo(){ 
+public TipoQuarto getTipo () {
     return tipo; 
 } 
-public void setTipo(TipoQuarto v){ 
+public void setTipo (TipoQuarto v) {
     tipo=v; 
 }
-public int getCapacidade(){ 
+public int getCapacidade () {
     return capacidade; 
 } 
-public void setCapacidade(int v){ 
+public void setCapacidade (int v) {
     capacidade=v; 
 }
-public boolean isDisponivel(){ 
+public boolean isDisponivel () {
     return disponivel; 
 } 
-public void setDisponivel(boolean v){ 
+public void setDisponivel (boolean v) {
     disponivel=v; 
 }
 

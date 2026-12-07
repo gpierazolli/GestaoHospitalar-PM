@@ -17,7 +17,6 @@ import java.time.LocalTime;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 
-/** Monta os services sobre a agenda em memória e oferece construtores de dados para os testes. */
 abstract class AgendaTestBase {
     protected static final LocalDate DIA = LocalDate.of(2026, 12, 10);
 
@@ -26,27 +25,27 @@ abstract class AgendaTestBase {
     protected CirurgiaService cirurgiaService;
 
     @BeforeEach
-    void montarServicos() {
+    void montarServicos () {
         agenda = new AgendaRepositorioEmMemoria();
         DisponibilidadeService disponibilidade = new DisponibilidadeService(agenda);
         consultaService = new ConsultaService(agenda, disponibilidade);
         cirurgiaService = new CirurgiaService(agenda, disponibilidade);
     }
 
-    protected Paciente novoPaciente(String nome) {
+    protected Paciente novoPaciente (String nome) {
         Paciente paciente = new Paciente();
         paciente.setNome(nome);
         return agenda.adicionar(paciente);
     }
 
-    protected MedicoClinico novoClinico(String nome) {
+    protected MedicoClinico novoClinico (String nome) {
         MedicoClinico medico = new MedicoClinico();
         medico.setNome(nome);
         medico.setRegistroProfissional("1000");
         return agenda.adicionar(medico);
     }
 
-    protected MedicoEspecialista novoEspecialista(String nome, String especialidade) {
+    protected MedicoEspecialista novoEspecialista (String nome, String especialidade) {
         MedicoEspecialista medico = new MedicoEspecialista();
         medico.setNome(nome);
         medico.setRegistroProfissional("2000");
@@ -54,7 +53,7 @@ abstract class AgendaTestBase {
         return agenda.adicionar(medico);
     }
 
-    protected Cirurgiao novoCirurgiao(String nome, String... areas) {
+    protected Cirurgiao novoCirurgiao (String nome, String... areas) {
         Cirurgiao cirurgiao = new Cirurgiao();
         cirurgiao.setNome(nome);
         cirurgiao.setRegistroProfissional("3000");
@@ -62,27 +61,27 @@ abstract class AgendaTestBase {
         return agenda.adicionar(cirurgiao);
     }
 
-    protected ConsultaRotina rotina(Paciente paciente, Profissional profissional, String hora) {
+    protected ConsultaRotina rotina (Paciente paciente, Profissional profissional, String hora) {
         ConsultaRotina consulta = new ConsultaRotina();
         preencher(consulta, paciente, profissional, hora);
         return consulta;
     }
 
-    protected ConsultaEspecializada especializada(Paciente paciente, Profissional profissional, String especialidade, String hora) {
+    protected ConsultaEspecializada especializada (Paciente paciente, Profissional profissional, String especialidade, String hora) {
         ConsultaEspecializada consulta = new ConsultaEspecializada();
         consulta.setEspecialidade(especialidade);
         preencher(consulta, paciente, profissional, hora);
         return consulta;
     }
 
-    protected AtendimentoEmergencia emergencia(Paciente paciente, Profissional profissional, Prioridade prioridade, String hora) {
+    protected AtendimentoEmergencia emergencia (Paciente paciente, Profissional profissional, Prioridade prioridade, String hora) {
         AtendimentoEmergencia emergencia = new AtendimentoEmergencia();
         emergencia.setPrioridade(prioridade);
         preencher(emergencia, paciente, profissional, hora);
         return emergencia;
     }
 
-    protected ProcedimentoCirurgico cirurgia(Paciente paciente, Cirurgiao cirurgiao, String sala, String area,
+    protected ProcedimentoCirurgico cirurgia (Paciente paciente, Cirurgiao cirurgiao, String sala, String area,
                                              String hora, int duracaoMinutos) {
         ProcedimentoCirurgico cirurgia = new ProcedimentoCirurgico();
         cirurgia.setPaciente(paciente);
@@ -96,7 +95,7 @@ abstract class AgendaTestBase {
         return cirurgia;
     }
 
-    private void preencher(com.hospital.model.Consulta consulta, Paciente paciente, Profissional profissional, String hora) {
+    private void preencher (com.hospital.model.Consulta consulta, Paciente paciente, Profissional profissional, String hora) {
         consulta.setPaciente(paciente);
         consulta.setProfissional(profissional);
         consulta.setData(DIA);

@@ -10,10 +10,6 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
 
-/**
- * Regra central da agenda: profissional, paciente e sala cirúrgica não podem ter
- * dois atendimentos ao mesmo tempo. Consultas, emergências e cirurgias contam todas.
- */
 @Service
 public class DisponibilidadeService {
     private static final DateTimeFormatter DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -21,15 +17,11 @@ public class DisponibilidadeService {
 
     private final AgendaRepositorio agenda;
 
-    public DisponibilidadeService(AgendaRepositorio agenda) {
+    public DisponibilidadeService (AgendaRepositorio agenda) {
         this.agenda = agenda;
     }
 
-    /**
-     * @throws AtendimentoIndisponivelException se houver conflito de horário.
-     */
-    public void garantirDisponibilidade(Atendimento candidato) {
-        // Atendimento cancelado (ou com falta) não ocupa a agenda, então não precisa de verificação.
+    public void garantirDisponibilidade (Atendimento candidato) {
         if (!candidato.ocupaAgenda()) return;
 
         if (candidato.getProfissional() != null) {
@@ -62,7 +54,7 @@ public class DisponibilidadeService {
         }
     }
 
-    private Optional<Atendimento> conflito(Atendimento candidato, List<? extends Atendimento> existentes) {
+    private Optional<Atendimento> conflito (Atendimento candidato, List<? extends Atendimento> existentes) {
         return existentes.stream()
                 .filter(Atendimento::ocupaAgenda)
                 .filter(outro -> !candidato.mesmoRegistroQue(outro))
@@ -71,7 +63,7 @@ public class DisponibilidadeService {
                 .findFirst();
     }
 
-    private String descrever(Atendimento outro) {
+    private String descrever (Atendimento outro) {
         return outro.getTipoAtendimento().getRotulo() + " em " + outro.getData().format(DATA)
                 + ", das " + outro.getHorarioInicio().format(HORA) + " às " + outro.getHorarioFim().format(HORA);
     }
