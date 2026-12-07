@@ -166,17 +166,6 @@ modalDetalhes.addEventListener("click", function (evento) {
     }
 });
 
-async function requisitarCadastro(recurso, opcoes) {
-  const resposta = await fetch(recurso, opcoes).catch(() => {
-    throw new Error("Não foi possível conectar ao servidor. Tente novamente.");
-  });
-  if (!resposta.ok) {
-    const problema = await resposta.json().catch(() => null);
-    throw new Error(problema?.detail || "Não foi possível concluir a operação. Confira os dados e tente novamente.");
-  }
-  return resposta.json();
-}
-
 async function iniciarListagem(carregar) {
   const botaoNovo = document.querySelector("main button[aria-controls='modal']");
   botaoNovo.disabled = true;

@@ -1,3 +1,14 @@
+async function requisitarCadastro(recurso, opcoes) {
+    const resposta = await fetch(recurso, opcoes).catch(() => {
+        throw new Error("Não foi possível conectar ao servidor. Tente novamente.");
+    });
+    if (!resposta.ok) {
+        const problema = await resposta.json().catch(() => null);
+        throw new Error(problema?.detail || "Não foi possível concluir a operação. Confira os dados e tente novamente.");
+    }
+    return resposta.json();
+}
+
 function carregarSidebar() {
 
     const sidebar = document.getElementById("sidebar");
