@@ -3,6 +3,7 @@ package com.hospital.repository;
 import com.hospital.enums.StatusInternacao;
 import com.hospital.model.Internacao;
 import jakarta.persistence.LockModeType;
+import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -23,6 +24,12 @@ public interface InternacaoRepository extends JpaRepository<Internacao, Long> {
     List<Internacao> findByQuartoIdAndStatusIn (Long quartoId, Collection<StatusInternacao> status);
 
     long countByQuartoIdAndStatusIn (Long quartoId, Collection<StatusInternacao> status);
+
+    long countByStatusIn (Collection<StatusInternacao> status);
+
+    long countByStatus (StatusInternacao status);
+
+    long countByDataEntrada (LocalDate dataEntrada);
 
     boolean existsByQuartoId (Long quartoId);
 

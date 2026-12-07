@@ -91,3 +91,46 @@
         grid-template-columns: 1fr;
     }
 }
+
+.filtro-periodo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-block: 16px;
+}
+
+.filtro-periodo .campo {
+    margin: 0;
+}
+
+.indicadores-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 20px;
+}
+
+.indicadores-grid h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.dashboard-erro {
+    color: #c62828;
+    margin-block: 12px;
+}
+
+.tabela-rolagem {
+    overflow-x: auto;
+}
+
+#sem-consultas,
+#sem-profissionais {
+    color: #555;
+    margin-block: 12px;
+}
+
+@media (max-width: 1000px) {
+    .indicadores-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -10,206 +10,125 @@
 </head>
 
 <body>
-
     <div id="sidebar"></div>
 
     <main class="main">
-
         <header class="topo">
-
             <div>
-                <h1>Olá, usuário!</h1>
-                <p>Aqui está o resumo do sistema hospitalar.</p>
+                <h1>Dashboard</h1>
+                <p>Resumo do sistema hospitalar</p>
             </div>
-
             <div class="usuario">
-
-                <div class="avatar">
-                    U
-                </div>
-
+                <div class="avatar" aria-hidden="true">U</div>
                 <div>
                     <strong>Usuário</strong>
                     <small>Administrador</small>
                 </div>
-
             </div>
-
         </header>
 
-
+        <p id="dashboard-erro" class="dashboard-erro" role="alert" hidden></p>
         <div class="cards">
-
             <div class="card">
-
-                <div class="card-icon">
-                    ♙
-                </div>
-
-                <div>
-                    <span>Pacientes</span>
-                    <h2>248</h2>
-                </div>
-
+                <div class="card-icon" aria-hidden="true">♙</div>
+                <div><span>Pacientes</span><h2 id="resumo-pacientes">—</h2></div>
             </div>
-
-
             <div class="card">
-
-                <div class="card-icon">
-                    □
-                </div>
-
-                <div>
-                    <span>Consultas hoje</span>
-                    <h2>32</h2>
-                </div>
-
+                <div class="card-icon" aria-hidden="true">□</div>
+                <div><span>Consultas hoje</span><h2 id="resumo-consultas">—</h2></div>
             </div>
-
-
             <div class="card">
-
-                <div class="card-icon">
-                    ⚕
-                </div>
-
-                <div>
-                    <span>Médicos</span>
-                    <h2>45</h2>
-                </div>
-
+                <div class="card-icon" aria-hidden="true">⚕</div>
+                <div><span>Médicos</span><h2 id="resumo-medicos">—</h2></div>
             </div>
-
-
             <div class="card">
-
-                <div class="card-icon">
-                    ▣
-                </div>
-
-                <div>
-                    <span>Internações</span>
-                    <h2>18</h2>
-                </div>
-
+                <div class="card-icon" aria-hidden="true">▣</div>
+                <div><span>Pacientes internados</span><h2 id="resumo-internados">—</h2></div>
             </div>
-
         </div>
 
+        <section class="box" aria-labelledby="indicadores-titulo">
+            <h2 id="indicadores-titulo">Indicadores do período</h2>
+            <form id="form-indicadores" class="filtro-periodo">
+                <div class="campo">
+                    <label for="inicio">Data inicial</label>
+                    <input id="inicio" name="inicio" type="date" required>
+                </div>
+                <div class="campo">
+                    <label for="fim">Data final</label>
+                    <input id="fim" name="fim" type="date" required>
+                </div>
+                <button type="submit" class="btn-primary">Aplicar período</button>
+            </form>
+            <div class="resumo-item">
+                <span>Consultas concluídas no período</span>
+                <strong id="consultas-realizadas">—</strong>
+            </div>
+            <div class="dashboard-grid indicadores-grid">
+                <div>
+                    <h3>Atendimentos por modalidade</h3>
+                    <table aria-label="Atendimentos por modalidade">
+                        <thead><tr><th scope="col">Modalidade</th><th scope="col">Registros</th></tr></thead>
+                        <tbody id="atendimentos-modalidade"></tbody>
+                    </table>
+                </div>
+                <div>
+                    <h3>Atendimentos por profissional</h3>
+                    <p id="sem-profissionais" hidden>Nenhum profissional cadastrado.</p>
+                    <table aria-label="Atendimentos por profissional">
+                        <thead><tr><th scope="col">Profissional</th><th scope="col">Registros</th></tr></thead>
+                        <tbody id="atendimentos-profissional"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
 
         <div class="dashboard-grid">
-
-            <div class="box">
-
+            <section class="box">
                 <div class="box-header">
                     <h2>Consultas de hoje</h2>
-                    <button class="link-button" type="button" onclick="window.location.href='consultas.html'">
-                        Ver todas
-                    </button>
+                    <a class="link-button" href="consultas.html">Ver todas</a>
                 </div>
-
-
-                <table>
-
-                    <thead>
-
-                        <tr>
-                            <th>Horário</th>
-                            <th>Paciente</th>
-                            <th>Médico</th>
-                            <th>Status</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>08:00</td>
-                            <td>Ana Silva</td>
-                            <td>Dr. Carlos</td>
-                            <td>
-                                <span class="status confirmado">
-                                    Confirmada
-                                </span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>09:30</td>
-                            <td>João Santos</td>
-                            <td>Dra. Maria</td>
-                            <td>
-                                <span class="status aguardando">
-                                    Aguardando
-                                </span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>10:30</td>
-                            <td>Lucas Oliveira</td>
-                            <td>Dr. Pedro</td>
-                            <td>
-                                <span class="status confirmado">
-                                    Confirmada
-                                </span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>11:00</td>
-                            <td>Mariana Costa</td>
-                            <td>Dra. Ana</td>
-                            <td>
-                                <span class="status cancelada">
-                                    Cancelada
-                                </span>
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-
-            <div class="box">
-
+                <p id="sem-consultas" hidden>Nenhuma consulta registrada para hoje.</p>
+                <div class="tabela-rolagem">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Horário</th>
+                                <th scope="col">Paciente</th>
+                                <th scope="col">Médico</th>
+                                <th scope="col">Situação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="consultas-hoje"></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="box">
                 <div class="box-header">
-                    <h2>Internações</h2>
+                    <h2>Internações e quartos</h2>
+                    <a class="link-button" href="internacoes.html">Ver detalhes</a>
                 </div>
-
                 <div class="resumo">
-
                     <div class="resumo-item">
-                        <span>Pacientes internados</span>
-                        <strong>18</strong>
+                        <span>Altas previstas</span><strong id="resumo-altas">—</strong>
                     </div>
-
                     <div class="resumo-item">
-                        <span>Altas previstas</span>
-                        <strong>5</strong>
+                        <span>Entradas hoje</span><strong id="resumo-entradas">—</strong>
                     </div>
-
                     <div class="resumo-item">
-                        <span>Novas internações</span>
-                        <strong>3</strong>
+                        <span>Quartos com vagas</span><strong id="quartos-disponiveis">—</strong>
                     </div>
-
+                    <div class="resumo-item">
+                        <span>Quartos com pacientes</span><strong id="quartos-ocupados">—</strong>
+                    </div>
                 </div>
-
-            </div>
-
+            </section>
         </div>
-
     </main>
 
     <script src="js/index.js"></script>
     <script src="js/dashboard.js"></script>
-
 </body>
 
 </html>

@@ -38,6 +38,13 @@ public final class CriteriosAtendimento {
         return a -> Objects.equals(a.getData(), data);
     }
 
+    public static Predicate<Atendimento> noPeriodo (LocalDate inicio, LocalDate fim) {
+        return atendimento -> {
+            LocalDate data = atendimento.getData();
+            return data != null && !data.isBefore(inicio) && !data.isAfter(fim);
+        };
+    }
+
     public static Predicate<Atendimento> todos (Collection<Predicate<Atendimento>> criterios) {
         return criterios.stream().reduce(a -> true, Predicate::and);
     }

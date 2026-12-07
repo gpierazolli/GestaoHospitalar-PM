@@ -81,6 +81,10 @@ class InternacaoApiTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("$.vagas").value(1));
         mvc.perform(get("/quartos/disponiveis"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$[?(@.numero == '201')].vagas").value(1));
+        mvc.perform(get("/indicadores").param("inicio", "2025-01-10").param("fim", "2025-01-11"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.consultasRealizadas").value(0))
+                .andExpect(jsonPath("$.quartosDisponiveis").isNumber());
     }
 
     @Test
