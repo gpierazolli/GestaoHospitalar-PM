@@ -7,6 +7,7 @@ import static org.springframework.security.test.web.servlet.response.SecurityMoc
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.unauthenticated;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -37,6 +38,7 @@ class UsuarioApiTest {
     @Test
     void cadastraComHashEAbreSessaoParaOUsuario () throws Exception {
         mvc.perform(get("/pacientes")).andExpect(status().is3xxRedirection()).andExpect(unauthenticated());
+        mvc.perform(get("/usuario-atual")).andExpect(status().is3xxRedirection()).andExpect(unauthenticated());
         var resposta = mvc.perform(get("/csrf")).andExpect(status().isOk()).andReturn();
         var sessao = (MockHttpSession) resposta.getRequest().getSession(false);
         var token = json.readTree(resposta.getResponse().getContentAsString());
@@ -59,6 +61,11 @@ class UsuarioApiTest {
                 .andExpect(authenticated().withUsername("conta.teste")).andReturn();
         var sessaoAberta = (MockHttpSession) login.getRequest().getSession(false);
         mvc.perform(get("/pacientes").session(sessaoAberta)).andExpect(status().isOk());
+        mvc.perform(get("/usuario-atual").session(sessaoAberta))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(jsonPath("$.usuario").value("conta.teste"))
+                .andExpect(jsonPath("$.senhaHash").doesNotExist());
         mvc.perform(post("/logout").session(sessaoAberta).with(csrf()))
                 .andExpect(redirectedUrl("/index.html")).andExpect(unauthenticated());
     }

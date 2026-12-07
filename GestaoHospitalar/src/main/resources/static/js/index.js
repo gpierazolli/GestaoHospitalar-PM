@@ -105,6 +105,32 @@ function destacarPagina() {
 
 }
 
+async function carregarUsuario() {
+    const cabecalho = document.querySelector(".page-header");
+    if (!cabecalho) return;
+
+    try {
+        const { usuario } = await requisitarCadastro("/usuario-atual", { cache: "no-store" });
+        const perfil = document.createElement("div");
+        perfil.className = "usuario";
+
+        const avatar = document.createElement("span");
+        avatar.className = "avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = usuario[0].toUpperCase();
+
+        const nome = document.createElement("strong");
+        nome.textContent = usuario;
+
+        perfil.append(avatar, nome);
+        cabecalho.append(perfil);
+    } catch (erro) {
+        console.error("Erro ao carregar o usuário da sessão:", erro);
+    }
+}
+
+carregarUsuario();
+
 function formatarData(data) {
     return data.split("-").reverse().join("/");
 }

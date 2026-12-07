@@ -188,9 +188,15 @@ body {
 
 .page-header {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     align-items: center;
+    gap: 16px 20px;
     margin-bottom: 30px;
+}
+
+.page-header > :first-child {
+    margin-inline-end: auto;
 }
 
 .page-header h1 {
@@ -202,6 +208,28 @@ body {
 .page-header p {
     color: #888;
     font-size: 14px;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #e8f5e9;
+    color: #256029;
+    font-weight: bold;
 }
 
 .btn-primary {
@@ -312,7 +340,6 @@ table td {
     .page-header {
         align-items: flex-start;
         flex-direction: column;
-        gap: 16px;
     }
 
     .box {
