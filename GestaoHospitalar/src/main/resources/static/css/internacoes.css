@@ -1,69 +1,48 @@
-.quartos-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+.tabela-rolagem {
+    overflow-x: auto;
 }
 
-.quarto {
-    background-color: white;
-    border: 1px solid #e8e8e8;
-    border-radius: 10px;
-    padding: 20px;
+#tabelaInternacoes td:last-child {
+    min-width: 150px;
 }
 
-.quarto-topo {
+#tabelaInternacoes .action-button {
+    margin: 2px 4px 2px 0;
+}
+
+.form-quarto {
     display: flex;
-    justify-content: space-between;
-    margin-bottom: 25px;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-block: 12px;
 }
 
-.quarto-topo strong {
-    font-size: 15px;
+.form-quarto .campo {
+    margin: 0;
+    min-width: 120px;
 }
 
-.quarto-topo span {
-    font-size: 11px;
-    padding: 5px 8px;
-    border-radius: 15px;
+.form-quarto select {
+    padding: 9px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    font: inherit;
 }
 
-.ocupado .quarto-topo span {
-    background-color: #e8f5e9;
-    color: #388e3c;
+.box details {
+    margin-block: 16px;
 }
 
-.disponivel .quarto-topo span {
-    background-color: #f2f2f2;
-    color: #777;
+.box summary {
+    color: #256029;
+    cursor: pointer;
+    width: fit-content;
 }
 
-.quarto p {
-    font-size: 12px;
-    color: #999;
-}
-
-.quarto h3 {
-    font-size: 16px;
-    margin: 5px 0 20px;
-}
-
-.quarto-info {
-    border-top: 1px solid #eee;
-    padding-top: 12px;
-    font-size: 11px;
-    color: #999;
-}
-
-.quarto-vazio {
-    color: #999;
-    font-size: 13px;
-    text-align: center;
-    padding: 25px 0;
-}
-
-
-@media (max-width: 1000px) {
-    .quartos-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+#sem-internacoes,
+#sem-quartos {
+    color: #555;
+    margin-block: 12px;
 }

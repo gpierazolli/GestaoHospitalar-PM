@@ -29,6 +29,9 @@ public class Paciente {
     @Column(length = 150)
     private String email;
 
+    @Column(length = 255)
+    private String endereco;
+
     public Paciente () {
     }
 
@@ -75,5 +78,11 @@ public class Paciente {
     }
     public void setEmail (String email) {
         this.email = email; 
+    }
+    public String getEndereco () {
+        return endereco;
+    }
+    public void setEndereco (String endereco) {
+        this.endereco = endereco;
     }
 }

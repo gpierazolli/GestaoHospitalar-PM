@@ -1,37 +1,48 @@
 package com.hospital.controller;
 
+import com.hospital.dto.QuartoOcupacao;
 import com.hospital.model.Quarto;
 import com.hospital.service.QuartoService;
+import java.util.List;
 import org.springframework.web.bind.annotation.*;
-import java.util.Collection;
 
 @RestController
 @RequestMapping("/quartos")
 public class QuartoController {
     private final QuartoService service;
+
     public QuartoController (QuartoService service) {
-        this.service = service; 
+        this.service = service;
     }
 
-    @GetMapping 
-    public Collection<Quarto> listar () {
-        return service.listar(); 
+    @GetMapping
+    public List<QuartoOcupacao> listar () {
+        return service.listarOcupacoes();
     }
-    @GetMapping("/{id}") 
-    public Quarto buscar (@PathVariable Long id) {
-        return service.buscar(id); 
+
+    @GetMapping("/disponiveis")
+    public List<QuartoOcupacao> disponiveis () {
+        return service.listarOcupacoes().stream().filter(QuartoOcupacao::disponivel).toList();
     }
-    @PostMapping 
-    public Quarto cadastrar (@RequestBody Quarto item) {
-        return service.cadastrar(item); 
+
+    @GetMapping("/{id}")
+    public QuartoOcupacao buscar (@PathVariable("id") Long id) {
+        return service.ocupacao(id);
     }
-    @PutMapping
-    ("/{id}") 
-    public Quarto atualizar (@PathVariable Long id, @RequestBody Quarto item) {
-        return service.atualizar(id, item); 
+
+    @PostMapping
+    public QuartoOcupacao cadastrar (@RequestBody Quarto item) {
+        return QuartoOcupacao.de(service.cadastrar(item), 0);
     }
-    @DeleteMapping("/{id}") 
-    public void excluir (@PathVariable Long id) {
-        service.excluir(id); 
+
+    @PutMapping("/{id}")
+    public QuartoOcupacao atualizar (@PathVariable("id") Long id, @RequestBody Quarto item) {
+        service.atualizar(id, item);
+        return service.ocupacao(id);
+    }
+
+    @DeleteMapping("/{id}")
+    public void excluir (@PathVariable("id") Long id) {
+        service.excluir(id);
     }
 }

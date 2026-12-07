@@ -136,7 +136,7 @@ function selecionarConsulta(evento) {
     }
 }
 
-function visualizarConsulta() {
+async function visualizarConsulta() {
     const dados = registroSelecionado.registro;
     abrirDetalhes("Detalhes do atendimento");
     adicionarDetalhe("Paciente", dados.pacienteNome);
@@ -147,6 +147,18 @@ function visualizarConsulta() {
     adicionarDetalhe("Data", formatarData(dados.data));
     adicionarDetalhe("Horário", hora(dados.horarioInicio) + " às " + hora(dados.horarioFim));
     adicionarDetalhe("Situação", SITUACOES[dados.situacao]);
+    if (dados.categoria === "CIRURGIA") return;
+
+    const motivo = adicionarDetalhe("Motivo", "Carregando…");
+    const observacoes = adicionarDetalhe("Observações médicas", "Carregando…");
+    try {
+        const consulta = await requisitarCadastro("/consultas/" + dados.id);
+        motivo.textContent = consulta.motivo || "Não informado";
+        observacoes.textContent = consulta.observacoes || "Nenhuma observação registrada";
+    } catch (erro) {
+        motivo.textContent = erro.message;
+        observacoes.parentElement.remove();
+    }
 }
 
 async function editarConsulta() {
@@ -176,6 +188,7 @@ async function editarConsulta() {
     document.getElementById("horario").value = hora(consulta.horario);
     document.getElementById("duracao").value = consulta.duracaoMinutos;
     document.getElementById("motivo").value = consulta.motivo || "";
+    document.getElementById("observacoes").value = consulta.observacoes || "";
     ajustarCamposPorTipo();
     prepararEdicao(registroSelecionado, "Editar consulta");
 }
@@ -214,6 +227,7 @@ async function cadastrarConsulta(evento) {
         horario: document.getElementById("horario").value,
         status: document.getElementById("status").value,
         motivo: document.getElementById("motivo").value.trim(),
+        observacoes: document.getElementById("observacoes").value.trim(),
     };
     const duracao = document.getElementById("duracao").value;
     if (duracao) dados.duracaoMinutos = Number(duracao);

@@ -24,6 +24,13 @@ public class GlobalExceptionHandler {
         return problema;
     }
 
+    @ExceptionHandler(QuartoSemVagasException.class)
+    public ProblemDetail quartoSemVagas (QuartoSemVagasException e) {
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+        problema.setTitle("Quarto sem vagas");
+        return problema;
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ProblemDetail dadosInvalidos (IllegalArgumentException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());

@@ -1,98 +1,136 @@
 carregarSidebar();
 
-const tabelaProntuario = document.querySelector("main table tbody");
-let registroSelecionado = null;
+const tabela = document.querySelector("#tabelaProntuarios tbody");
+const listagem = document.getElementById("listagem-prontuarios");
+const avisoListagem = document.getElementById("listagem-status");
+const pesquisa = document.getElementById("pesquisa-paciente");
+const modalProntuario = document.getElementById("modal-prontuario");
+const avisoHistorico = document.getElementById("historico-status");
+const conteudoHistorico = document.getElementById("historico-conteudo");
+const tiposConsulta = { ROTINA: "Consulta de rotina", ESPECIALIZADA: "Consulta especializada", EMERGENCIA: "Emergência" };
+const situacoesInternacao = { ATIVA: "Internado", ALTA_PREVISTA: "Alta prevista", ENCERRADA: "Encerrada" };
+let carregamentoHistorico;
 
-document.getElementById("nascimento").max = dataHoje();
-document.getElementById("cpf").addEventListener("input", aplicarMascaraCPF);
-formulario.addEventListener("submit", salvarProntuario);
-tabelaProntuario.addEventListener("click", selecionarProntuario);
-document.getElementById("editar-detalhes").addEventListener("click", editarProntuario);
-
-for (const linha of tabelaProntuario.rows) {
-    const dados = {
-        paciente: linha.cells[0].textContent.trim(),
-        cpf: linha.cells[1].textContent.trim(),
-        nascimento: dataParaFormulario(linha.cells[2].textContent.trim()),
-        ultimaConsulta: dataParaFormulario(linha.cells[3].textContent.trim()),
-        medico: linha.cells[4].textContent.trim(),
-        observacoes: "",
-    };
-    preencherLinhaProntuario(linha, dados);
-}
-
-function preencherLinhaProntuario(linha, dados) {
-    linha.registro = dados;
-    linha.replaceChildren();
-    adicionarCelula(linha, dados.paciente);
-    adicionarCelula(linha, dados.cpf);
-    adicionarCelula(linha, formatarData(dados.nascimento));
-    adicionarCelula(linha, formatarData(dados.ultimaConsulta));
-    adicionarCelula(linha, dados.medico);
-
-    const acoes = linha.insertCell();
-    adicionarBotao(acoes, "Ver prontuário", "action-button");
-    adicionarBotao(acoes, "Editar", "action-button");
-}
-
-function selecionarProntuario(evento) {
+carregarPacientes();
+pesquisa.addEventListener("input", pesquisarPaciente);
+tabela.addEventListener("click", evento => {
     const botao = evento.target.closest("button");
-    if (!botao) return;
+    if (botao) abrirProntuario(botao.closest("tr").paciente);
+});
+modalProntuario.addEventListener("close", () => {
+    carregamentoHistorico?.abort();
+    document.body.classList.remove("cadastro-aberto");
+});
 
-    registroSelecionado = botao.closest("tr");
-    if (botao.textContent.trim() === "Editar") {
-        editarProntuario();
-    } else {
-        visualizarProntuario();
+async function carregarPacientes() {
+    pesquisa.disabled = true;
+    try {
+        const pacientes = await requisitarCadastro("/pacientes");
+        pacientes.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+        for (const paciente of pacientes) {
+            const linha = tabela.insertRow();
+            linha.paciente = paciente;
+            adicionarCelula(linha, paciente.nome);
+            adicionarCelula(linha, paciente.cpf ?? "—");
+            adicionarCelula(linha, dataOuTraco(paciente.nascimento));
+            adicionarBotao(linha.insertCell(), "Ver prontuário", "action-button");
+        }
+        pesquisa.disabled = false;
+        pesquisarPaciente();
+    } catch (erro) {
+        avisoListagem.textContent = erro.message;
     }
 }
 
-function visualizarProntuario() {
-    const dados = registroSelecionado.registro;
-    abrirDetalhes("Prontuário do paciente");
-    adicionarDetalhe("Paciente", dados.paciente);
-    adicionarDetalhe("CPF", dados.cpf);
-    adicionarDetalhe("Data de nascimento", formatarData(dados.nascimento));
-    adicionarDetalhe("Última consulta", formatarData(dados.ultimaConsulta));
-    adicionarDetalhe("Médico responsável", dados.medico);
-    adicionarDetalhe("Observações", dados.observacoes || "Nenhuma observação registrada.");
-}
-
-function editarProntuario() {
-    const dados = registroSelecionado.registro;
-    document.getElementById("paciente").value = dados.paciente;
-    document.getElementById("cpf").value = dados.cpf;
-    document.getElementById("nascimento").value = dados.nascimento;
-    document.getElementById("ultimaConsulta").value = dados.ultimaConsulta;
-    document.getElementById("medico").value = dados.medico;
-    document.getElementById("observacoes").value = dados.observacoes;
-    prepararEdicao(registroSelecionado, "Editar prontuário");
-}
-
-function salvarProntuario(evento) {
-    evento.preventDefault();
-    if (!validarFormulario()) return;
-
-    const dados = {
-        paciente: document.getElementById("paciente").value.trim(),
-        cpf: document.getElementById("cpf").value.trim(),
-        nascimento: document.getElementById("nascimento").value.trim(),
-        ultimaConsulta: document.getElementById("ultimaConsulta").value.trim(),
-        medico: document.getElementById("medico").value.trim(),
-        observacoes: document.getElementById("observacoes").value.trim(),
-    };
-
-    preencherLinhaProntuario(registroEmEdicao, dados);
-    pesquisarProntuario();
-    mostrarSucesso("Prontuário atualizado com sucesso.");
-}
-
-const pesquisaProntuario = document.querySelector(".search-box input");
-pesquisaProntuario.addEventListener("input", pesquisarProntuario);
-
-function pesquisarProntuario() {
-    const texto = pesquisaProntuario.value.toLowerCase();
-    for (const linha of tabelaProntuario.rows) {
-        linha.hidden = !linha.registro.paciente.toLowerCase().includes(texto);
+function pesquisarPaciente() {
+    const termo = pesquisa.value.trim().toLocaleLowerCase("pt-BR");
+    const cpf = termo.replace(/\D/g, "");
+    const buscaPorCpf = cpf !== "" && /^[\d.\-\s]+$/.test(termo);
+    let correspondencias = 0;
+    for (const linha of tabela.rows) {
+        const paciente = linha.paciente;
+        const nome = paciente.nome.toLocaleLowerCase("pt-BR");
+        const documento = (paciente.cpf ?? "").replace(/\D/g, "");
+        linha.hidden = !nome.includes(termo) && !(buscaPorCpf && documento.includes(cpf));
+        if (!linha.hidden) correspondencias++;
     }
+    avisoListagem.textContent = tabela.rows.length ? "Nenhum paciente encontrado." : "Nenhum paciente cadastrado.";
+    avisoListagem.hidden = correspondencias > 0;
+    listagem.hidden = correspondencias === 0;
+}
+
+async function abrirProntuario(paciente) {
+    const requisicao = new AbortController();
+    carregamentoHistorico = requisicao;
+    document.getElementById("titulo-prontuario").textContent = "Prontuário de " + paciente.nome;
+    avisoHistorico.textContent = "Carregando histórico…";
+    avisoHistorico.hidden = false;
+    conteudoHistorico.hidden = true;
+    modalProntuario.showModal();
+    document.body.classList.add("cadastro-aberto");
+
+    try {
+        const historico = await requisitarCadastro(`/pacientes/${paciente.id}/historico`, { signal: requisicao.signal });
+        if (requisicao.signal.aborted) return;
+        renderizarHistorico(historico);
+        avisoHistorico.hidden = true;
+        conteudoHistorico.hidden = false;
+    } catch (erro) {
+        if (!requisicao.signal.aborted) avisoHistorico.textContent = erro.message;
+    }
+}
+
+function renderizarHistorico(historico) {
+    const consultas = document.getElementById("historico-consultas");
+    consultas.replaceChildren();
+    if (!historico.consultas.length) consultas.textContent = "Nenhuma consulta concluída.";
+    for (const consulta of historico.consultas) {
+        adicionarRegistroHistorico(consultas, tiposConsulta[consulta.tipo], [
+            ["Data e horário", `${formatarData(consulta.data)} às ${consulta.horario.slice(0, 5)}`],
+            ["Profissional", consulta.profissional],
+            ["Motivo", consulta.motivo],
+            ["Observações médicas", consulta.observacoes],
+        ]);
+    }
+
+    const internacoes = document.getElementById("historico-internacoes");
+    internacoes.replaceChildren();
+    if (!historico.internacoes.length) internacoes.textContent = "Nenhuma internação registrada.";
+    for (const internacao of historico.internacoes) {
+        adicionarRegistroHistorico(internacoes, `Entrada em ${formatarData(internacao.dataEntrada)}`, [
+            ["Situação", situacoesInternacao[internacao.status]],
+            ["Médico responsável", internacao.profissional],
+            ["Quarto", internacao.quarto],
+            ["Andar", internacao.andar],
+            ["Leito", internacao.leito],
+            ["Alta prevista", dataOuTraco(internacao.dataPrevistaAlta)],
+            ["Alta efetiva", dataOuTraco(internacao.dataSaida)],
+            ["Motivo", internacao.motivo],
+            ["Observações", internacao.observacoes],
+        ]);
+    }
+}
+
+function adicionarRegistroHistorico(secao, titulo, campos) {
+    const artigo = document.createElement("article");
+    artigo.className = "historico-registro";
+    const cabecalho = document.createElement("h4");
+    cabecalho.textContent = titulo;
+    const detalhes = document.createElement("dl");
+    detalhes.className = "detalhes-grid";
+    for (const [rotulo, valor] of campos) {
+        const item = document.createElement("div");
+        const termo = document.createElement("dt");
+        const descricao = document.createElement("dd");
+        termo.textContent = rotulo;
+        descricao.textContent = valor == null || valor === "" ? "—" : valor;
+        item.append(termo, descricao);
+        detalhes.append(item);
+    }
+    artigo.append(cabecalho, detalhes);
+    secao.append(artigo);
+}
+
+function dataOuTraco(data) {
+    return data ? formatarData(data) : "—";
 }

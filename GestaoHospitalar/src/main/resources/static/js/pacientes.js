@@ -51,6 +51,8 @@ function visualizarPaciente() {
     adicionarDetalhe("CPF", dados.cpf);
     adicionarDetalhe("Data de nascimento", dados.nascimento ? formatarData(dados.nascimento) : "");
     adicionarDetalhe("Telefone", dados.telefone);
+    adicionarDetalhe("E-mail", dados.email);
+    adicionarDetalhe("Endereço", dados.endereco);
 }
 
 function editarPaciente() {
@@ -59,6 +61,8 @@ function editarPaciente() {
     document.getElementById("cpf").value = dados.cpf;
     document.getElementById("nascimento").value = dados.nascimento || "";
     document.getElementById("telefone").value = dados.telefone;
+    document.getElementById("email").value = dados.email ?? "";
+    document.getElementById("endereco").value = dados.endereco ?? "";
     prepararEdicao(registroSelecionado, "Editar paciente");
 }
 
@@ -71,6 +75,8 @@ function cadastrarPaciente(evento) {
         cpf: document.getElementById("cpf").value.trim(),
         nascimento: document.getElementById("nascimento").value.trim(),
         telefone: document.getElementById("telefone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        endereco: document.getElementById("endereco").value.trim(),
     };
 
     if (!dados.nascimento) dados.nascimento = null;

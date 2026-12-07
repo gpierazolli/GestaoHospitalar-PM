@@ -145,6 +145,7 @@ function adicionarDetalhe(rotulo, valor) {
     campo.appendChild(nome);
     campo.appendChild(texto);
     conteudoDetalhes.appendChild(campo);
+    return texto;
 }
 
 function fecharDetalhes() {
