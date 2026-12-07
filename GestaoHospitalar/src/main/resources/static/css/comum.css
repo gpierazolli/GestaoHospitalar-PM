@@ -77,6 +77,12 @@ body {
     margin-top: auto;
 }
 
+.sair-erro {
+    color: #a52822;
+    font-size: 12px;
+    padding: 0 10px;
+}
+
 .main {
     margin-left: 245px;
     width: calc(100% - 245px);

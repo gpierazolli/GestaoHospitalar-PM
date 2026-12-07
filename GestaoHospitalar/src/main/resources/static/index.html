@@ -16,37 +16,48 @@
         <div class="login-box">
 
             <h1>Gestão Hospitalar</h1>
-            <p>Acesse o sistema para continuar</p>
+            <p id="login-instrucao">Entre para acessar o sistema.</p>
+            <p id="login-mensagem" class="login-mensagem" role="status" hidden></p>
 
-            <form>
-
+            <form id="form-login" method="post" action="/login">
                 <div class="campo">
                     <label for="usuario">Usuário</label>
-                    <input
-                        type="text"
-                        id="usuario"
-                        placeholder="Digite seu usuário"
-                    >
+                    <input type="text" id="usuario" name="username" autocomplete="username" maxlength="32" required>
                 </div>
 
                 <div class="campo">
                     <label for="senha">Senha</label>
-                    <input
-                        type="password"
-                        id="senha"
-                        placeholder="Digite sua senha"
-                    >
+                    <input type="password" id="senha" name="password" autocomplete="current-password" required>
                 </div>
 
-                <button
-                    type="button"
-                    class="btn-primary login-button"
-                    onclick="entrar()"
-                >
-                    Entrar
-                </button>
-
+                <button type="submit" class="btn-primary login-button">Entrar</button>
             </form>
+
+            <form id="form-usuario" method="post" action="/cadastro" hidden>
+                <div class="campo">
+                    <label for="novo-usuario">Usuário</label>
+                    <input type="text" id="novo-usuario" name="usuario" autocomplete="username" minlength="3"
+                        maxlength="32" pattern="[A-Za-z0-9._\-]{3,32}" aria-describedby="usuario-ajuda" required>
+                    <small id="usuario-ajuda">De 3 a 32 letras sem acento, números, pontos, hífens ou sublinhados.</small>
+                </div>
+
+                <div class="campo">
+                    <label for="nova-senha">Senha</label>
+                    <input type="password" id="nova-senha" name="senha" autocomplete="new-password" minlength="8"
+                        maxlength="72" aria-describedby="senha-ajuda" required>
+                    <small id="senha-ajuda">Use pelo menos 8 caracteres.</small>
+                </div>
+
+                <div class="campo">
+                    <label for="confirmar-senha">Confirme a senha</label>
+                    <input type="password" id="confirmar-senha" name="confirmacao" autocomplete="new-password"
+                        maxlength="72" required>
+                </div>
+
+                <button type="submit" class="btn-primary login-button">Cadastrar usuário</button>
+            </form>
+
+            <button type="button" id="alternar-login" class="login-alternar">Criar conta</button>
 
         </div>
 

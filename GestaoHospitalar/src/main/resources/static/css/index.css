@@ -46,3 +46,35 @@
     width: 100%;
     margin-top: 10px;
 }
+
+.login-box .login-mensagem {
+    background: #e8f5e9;
+    border-radius: 8px;
+    color: #256029;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+}
+
+.login-box .login-mensagem[data-erro="true"] {
+    background: #fce8e6;
+    color: #a52822;
+}
+
+.login-box small {
+    color: #555;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.login-alternar {
+    display: block;
+    margin: 16px auto 0;
+    padding: 5px;
+    border: 0;
+    background: transparent;
+    color: #256029;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+}

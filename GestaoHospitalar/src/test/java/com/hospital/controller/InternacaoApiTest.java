@@ -1,6 +1,7 @@
 package com.hospital.controller;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -30,6 +31,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest(properties = {
@@ -38,6 +40,7 @@ import org.springframework.test.web.servlet.MockMvc;
     "spring.jpa.hibernate.ddl-auto=create-drop"
 })
 @AutoConfigureMockMvc
+@WithMockUser
 class InternacaoApiTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
@@ -64,11 +67,11 @@ class InternacaoApiTest {
 
         mvc.perform(get("/quartos/{id}", quarto))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.vagas").value(0));
-        mvc.perform(post("/internacoes").contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(post("/internacoes").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content(dadosInternacao(outroPaciente, profissional, quarto, "B")))
                 .andExpect(status().isConflict()).andExpect(jsonPath("$.title").value("Quarto sem vagas"));
 
-        mvc.perform(patch("/internacoes/{id}/alta", internacao).contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(patch("/internacoes/{id}/alta", internacao).with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"dataSaida":"2025-01-11"}
                                 """))
@@ -106,14 +109,14 @@ class InternacaoApiTest {
         mvc.perform(get("/pacientes/{id}", paciente)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.endereco").value("Rua Um, 15"))
                 .andExpect(jsonPath("$.email").value("paciente@example.test"));
-        mvc.perform(put("/quartos/{id}", quarto).contentType(MediaType.APPLICATION_JSON).content("""
+        mvc.perform(put("/quartos/{id}", quarto).with(csrf()).contentType(MediaType.APPLICATION_JSON).content("""
                 {"numero":"315","andar":0,"tipo":"ENFERMARIA","capacidade":2}
                 """)).andExpect(status().isOk()).andExpect(jsonPath("$.andar").value(0));
 
         Long consulta = cadastrar("/consultas", dadosConsulta(paciente, medico, "09:00", "CONCLUIDA"));
         cadastrar("/consultas", dadosConsulta(paciente, medico, "10:00", "AGENDADA"));
         cadastrar("/consultas", dadosConsulta(outroPaciente, medico, "11:00", "CONCLUIDA"));
-        mvc.perform(delete("/consultas/{id}", consulta)).andExpect(status().isConflict());
+        mvc.perform(delete("/consultas/{id}", consulta).with(csrf())).andExpect(status().isConflict());
 
         ObjectNode dados = (ObjectNode) json.readTree(dadosInternacao(paciente, medico, quarto, "A"));
         dados.put("dataPrevistaAlta", "2025-01-13");
@@ -121,7 +124,7 @@ class InternacaoApiTest {
         dados.put("observacoes", "Acompanhamento na enfermaria.");
         Long internacao = cadastrar("/internacoes", dados.toString());
         cadastrar("/internacoes", dadosInternacao(outroPaciente, medico, quarto, "B"));
-        mvc.perform(patch("/internacoes/{id}/alta", internacao).contentType(MediaType.APPLICATION_JSON).content("""
+        mvc.perform(patch("/internacoes/{id}/alta", internacao).with(csrf()).contentType(MediaType.APPLICATION_JSON).content("""
                 {"dataSaida":"2025-01-12"}
                 """)).andExpect(status().isOk());
 
@@ -152,17 +155,17 @@ class InternacaoApiTest {
                 """);
         ObjectNode dados = (ObjectNode) json.readTree(dadosInternacao(paciente, medico, quarto, "A"));
         var responsavel = dados.remove("medicoResponsavel");
-        mvc.perform(post("/internacoes").contentType(MediaType.APPLICATION_JSON).content(dados.toString()))
+        mvc.perform(post("/internacoes").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(dados.toString()))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("Informe o médico responsável pela internação."));
 
         dados.set("medicoResponsavel", responsavel);
         dados.put("status", "ALTA_PREVISTA");
-        mvc.perform(post("/internacoes").contentType(MediaType.APPLICATION_JSON).content(dados.toString()))
+        mvc.perform(post("/internacoes").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(dados.toString()))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value("Informe a data prevista de alta."));
 
         dados.put("dataPrevistaAlta", "2025-01-09");
-        mvc.perform(post("/internacoes").contentType(MediaType.APPLICATION_JSON).content(dados.toString()))
+        mvc.perform(post("/internacoes").with(csrf()).contentType(MediaType.APPLICATION_JSON).content(dados.toString()))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("A data prevista de alta não pode ser anterior à entrada."));
     }
@@ -213,7 +216,7 @@ class InternacaoApiTest {
     }
 
     private Long cadastrar (String rota, String dados) throws Exception {
-        String resposta = mvc.perform(post(rota).contentType(MediaType.APPLICATION_JSON).content(dados))
+        String resposta = mvc.perform(post(rota).with(csrf()).contentType(MediaType.APPLICATION_JSON).content(dados))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         return json.readTree(resposta).get("id").longValue();
     }

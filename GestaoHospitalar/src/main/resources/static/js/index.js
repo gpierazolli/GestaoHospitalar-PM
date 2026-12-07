@@ -1,12 +1,36 @@
 async function requisitarCadastro(recurso, opcoes) {
+    if (["POST", "PUT", "PATCH", "DELETE"].includes(opcoes?.method)) {
+        const csrf = await obterTokenCsrf();
+        const headers = new Headers(opcoes.headers);
+        headers.set(csrf.headerName, csrf.token);
+        opcoes = { ...opcoes, headers };
+    }
     const resposta = await fetch(recurso, opcoes).catch(() => {
         throw new Error("Não foi possível conectar ao servidor. Tente novamente.");
     });
+    if (resposta.redirected && new URL(resposta.url).pathname === "/index.html") {
+        window.location.replace("/index.html");
+        throw new Error("Entre novamente para acessar o sistema.");
+    }
     if (!resposta.ok) {
         const problema = await resposta.json().catch(() => null);
         throw new Error(problema?.detail || "Não foi possível concluir a operação. Confira os dados e tente novamente.");
     }
     return resposta.json();
+}
+
+function obterTokenCsrf() {
+    return requisitarCadastro("/csrf", { cache: "no-store" });
+}
+
+async function enviarFormularioSeguro(formulario) {
+    const csrf = await obterTokenCsrf();
+    const campo = document.createElement("input");
+    campo.type = "hidden";
+    campo.name = csrf.parameterName;
+    campo.value = csrf.token;
+    formulario.appendChild(campo);
+    formulario.submit();
 }
 
 function carregarSidebar() {
@@ -32,6 +56,7 @@ function carregarSidebar() {
             sidebar.innerHTML = data;
 
             destacarPagina();
+            sidebar.querySelector("#form-sair").addEventListener("submit", sair);
 
         })
         .catch(error => {
@@ -40,6 +65,24 @@ function carregarSidebar() {
 
         });
 
+}
+
+async function sair(evento) {
+    evento.preventDefault();
+    const formulario = evento.currentTarget;
+    const botao = formulario.querySelector("button");
+    if (botao.disabled) return;
+
+    const aviso = document.getElementById("sair-erro");
+    aviso.hidden = true;
+    botao.disabled = true;
+    try {
+        await enviarFormularioSeguro(formulario);
+    } catch (erro) {
+        aviso.textContent = erro.message;
+        aviso.hidden = false;
+        botao.disabled = false;
+    }
 }
 
 function destacarPagina() {
